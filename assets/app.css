@@ -245,6 +245,7 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center}
 .wa-btn{background:#25d366;color:#fff;border:none}
 .wa-btn:hover{background:#1fb857}
 .brand-banner{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block;margin:0 0 16px;background:#fff}
+.brand-banner.logo-nuevo{max-width:420px;margin:0 auto 16px}
 .services-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 6px}
 @media(max-width:640px){.services-cards{grid-template-columns:1fr}}
 .svc-card{padding:16px 18px}
