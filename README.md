@@ -1,4 +1,4 @@
-# WEX FIX — app del taller (v1.5)
+# WEX FIX — app del taller (v1.6)
 
 Una sola app para todo el taller: entrada de cliente, diagnóstico paso a paso,
 precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y garantía, y guías.
@@ -153,3 +153,26 @@ precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y g
   (anillo negro, arco azul arriba a la izquierda, herramientas cruzadas).
 - Sin cambios de contenido: 24 servicios, 318 pantallas, 43 herramientas
   (23 Tengo + 20 Por confirmar), mismas claves de localStorage.
+
+## v1.6 — encabezado legible en modo oscuro + Stickers visible (28 nov 2026)
+- Bug de la captura de Wex (cel en modo oscuro): el encabezado usaba
+  `background:var(--ink)` y en modo oscuro `--ink` es CLARO (#f0f4f8), así
+  que la tarjeta se volvía clara con el texto blanco fijo encima: blanco
+  sobre blanco, no se leía nada (título, eslogan, ubicación ni el badge
+  V1.5). Arreglo: el encabezado, el hero de Inicio y la cabecera del
+  volante usan ahora fondo negro fijo #111111 con texto claro fijo
+  (título blanco, FIX azul #5b9dff, eslogan blanco, ubicación #c7d2de,
+  badge azul #0b5ed7 con texto blanco). Regla: fondos oscuros con texto
+  claro usan colores fijos, nunca variables que se invierten con el tema.
+  También se aclaró el rojo de vencidos en modo oscuro (#f87171).
+- Stickers y garantía "no aparecía": la pestaña sí existía y está completa
+  (5 ideas de sticker, QR, etiqueta para imprimir, papel de garantía de
+  15 días, cláusulas SRJTEK, mensaje a SRJTEK), pero la barra de pestañas
+  era de scroll lateral y Stickers (7ª de 8) quedaba fuera de pantalla en
+  el cel. Ahora en móvil las pestañas se parten en 2 filas y se ven las 8
+  sin deslizar. Además hay una tarjeta en Inicio "🏷️ Stickers y garantía"
+  con botón que salta directo a esa pestaña. El botón de imprimir de la
+  pestaña decía "Imprimir esta sección" pero solo imprime la etiqueta:
+  ahora dice "🖨️ Imprimir etiqueta".
+- Sin cambios de contenido: 24 servicios, 318 pantallas, 43 herramientas
+  (23 Tengo + 20 Por confirmar), logo nuevo v1.5, mismas claves.
