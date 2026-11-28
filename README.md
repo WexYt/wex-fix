@@ -1,4 +1,4 @@
-# WEX FIX — app del taller (v1.1)
+# WEX FIX — app del taller (v1.2)
 
 Una sola app para todo el taller: entrada de cliente, diagnóstico paso a paso,
 precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y garantía, y guías.
@@ -55,8 +55,13 @@ precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y g
   de un equipo a otro usa Inicio → Exportar respaldo (.json) → Importar en el
   otro dispositivo.
 - Precios reales WEX FIX 2026. Venta de piezas = costo Mercado Libre × 1.45.
-- Herramientas: plantilla de 20, todas "Por confirmar", precios aproximados
-  por verificar, con dibujos digitales SVG (sin fotos).
+- Herramientas: 30 en total — 10 reales de Wex al inicio (multímetro Klein Tools
+  MM400, juego de desarmadores Truper, 3 desarmadores Truper Phillips #000/#00/#1,
+  2 cajas organizadoras transparentes, 2 memorias USB booteables para Windows,
+  SSD Western Digital M.2 512GB, microSD ADATA 512GB, SSD Kingston SA400S37/240G
+  240GB, disco duro externo / enclosure USB 3.0 e imantador/desimantador para
+  desarmadores) en "Tengo", y la plantilla de 20 típicas, todas "Por confirmar". Precios aproximados por verificar, con dibujos
+  digitales SVG fieles (sin fotos). Sin precios inventados para las reales.
 - Stickers y garantía: 5 ideas de sticker, papel de garantía (15 días en software),
   cláusulas SRJTEK y mensaje al proveedor.
 - Guías: lista para ir agregando; referencia recomendada iFixit (solo enlaces).
@@ -68,3 +73,28 @@ precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y g
   banner-qr-whatsapp.jpg, whatsapp-qr-screenshot.jpg, qr-whatsapp.png, qr-app.png
   (y versiones optimizadas *-256 / *-800 / *-900 para el archivo único)
 - Repo público: https://github.com/WexYt/wex-fix · en vivo: https://wexyt.github.io/wex-fix/
+
+## v1.2 — herramientas reales de Wex (28 nov 2026)
+- Las 5 herramientas de sus fotos ya están como TENGO al inicio de Herramientas,
+  con dibujo digital SVG fiel a cada una (multímetro naranja/negro con pantalla y
+  selector, estuche Truper naranja con mango y puntas, 3 desarmadores naranja/negro,
+  cajas transparentes con compartimentos, imantador/desimantador gris con hueco
+  central y ranuras + / −).
+- La pieza plástica gris ES un imantador / desimantador para desarmadores: Wex lo
+  aclaró el 28 nov 2026. Ya no es "por confirmar": está en TENGO como
+  "Imantador / desimantador para desarmadores", con su uso (imantar para agarrar
+  los tornillitos, desimantar cuando no debe atraer).
+- Si el navegador ya tenía guardada la plantilla vieja de 20, la app agrega arriba
+  las 5 reales que falten, sin duplicar y sin borrar cambios del usuario.
+- Especificaciones tomadas solo de las fotos (Klein MM400: V~, Hz, Ω, continuidad,
+  diodo, capacitancia, °F, µA/mA, 10A, CAT III 600V MÁX; Truper: Torx T4–T15 /
+  TS7–TS15, Phillips PH000–PH2, planos 0.7–3.5 mm, hex 0.7–3.0 mm, PZ00/PZ0/PZ1,
+  más de 30 puntas). Sin precios inventados para estas 5.
+
+## v1.2 (2da parte) — almacenamiento de Wex (28 nov 2026)
+- 5 más como TENGO: USBs booteables x2 (capacidad no legible en la foto, no inventada),
+  SSD Western Digital M.2 512GB (2022/04/21, Rev F.00, SPS L85364-001), microSD ADATA
+  512GB microSDXC UHS-I A1 V10, SSD Kingston SA400S37/240G 240GB SATA 2.5"
+  (serie 50026B7784870C78, DC +5.0V 1A) y disco duro externo / enclosure USB 3.0 negro
+  con cable (marca no visible). Cada uno con su dibujo SVG fiel, especificaciones
+  solo de la foto y "Se usa para".
