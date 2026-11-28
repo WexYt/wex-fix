@@ -442,6 +442,56 @@ var TOOLS_REAL=[
   "status": "Tengo",
   "priority": "Alta",
   "price": ""
+ },
+ {
+  "icon": "kit-apertura",
+  "name": "Kit de apertura para celulares",
+  "cat": "Celulares",
+  "use": "Abrir celulares y tablets sin rayar ni romper: separar pantallas y tapas con las púas y tarjetas, despegar con la cuchilla GB-5A y sacar la bandeja SIM con el extractor.",
+  "specs": "2 spudgers azules · 3 púas tipo plectro (2 azules, 1 naranja) · tarjetas de apertura (ayake, Disassembly Tool Card, tarjeta de colores) · pinzas de plástico negras · cuchilla metálica GB-5A «THE OPENING TOOL» · navajas · extractor de SIM",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ },
+ {
+  "icon": "ch341a",
+  "name": "Programador CH341A Mini Programmer",
+  "cat": "Computadoras",
+  "use": "Leer y escribir el BIOS de laptops y PCs, recuperar equipos que no encienden y reprogramar chips EEPROM/flash.",
+  "specs": "CH341A Mini Programmer · USB-A · socket ZIF negro TFXTDOL PAT.NO.3507448 · LEDs POWER/RUN · BIOS 25 SPI / EEPROM 24 I2C · pines TXD/RXD/GND/5V y CLK/CS/MOSI/MISO/GND/3.3V/5V",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ },
+ {
+  "icon": "adaptador-18v",
+  "name": "Adaptador 1.8V para CH341A",
+  "cat": "Computadoras",
+  "use": "Programar chips BIOS de 1.8V sin quemarlos: con 3.3V directo se dañarían.",
+  "specs": "Adaptador 1.8V para CH341A · PCB verde · socket ZIF verde azulado TFXTDOL PAT.NO.3201339",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ },
+ {
+  "icon": "sockets-sop",
+  "name": "Adaptadores y sockets SOP para CH341A",
+  "cat": "Computadoras",
+  "use": "Conectar chips BIOS de distintos tamaños y pines al programador CH341A.",
+  "specs": "SOP16-DIP8-300mil (OTS-28-1.27-04) · SOP8 200-209mil (OTS-20-1.27-01) · SOP8/16 150mil (OTS-16-03) · placas adaptadoras verdes 25XXX y YFT-266 K78932b5",
+  "status": "Tengo",
+  "priority": "Media",
+  "price": ""
+ },
+ {
+  "icon": "pinza-sop8",
+  "name": "Pinza de prueba SOP8 con cable",
+  "cat": "Computadoras",
+  "use": "Leer y escribir el chip BIOS sin desoldarlo de la placa (en circuito).",
+  "specs": "Pinza de prueba SOP8 · cable de 8 hilos de colores · plaquita verde de 8 pines (1–8)",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
  }
 ];
 var TOOLS_TEMPLATE=[
@@ -627,16 +677,16 @@ var TOOLS_TEMPLATE=[
  }
 ];
 var TOOLS_DEFAULT=TOOLS_REAL.concat(TOOLS_TEMPLATE);
-var TOOLS_USES={"destornillador": "Abrir el equipo y quitar/poner tornillos sin barrerlos.", "pinzas": "Agarrar tornillos, flex y conectores pequeños sin dañar la placa.", "ventosa": "Levantar la pantalla o la tapa trasera sin rayar ni quebrar el marco.", "calor": "Ablandar pegamento y soldar/desoldar componentes con aire caliente.", "cautin": "Soldar pines, puerto de carga y componentes pequeños de placa.", "multimetro": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "usb": "Medir la corriente de carga o usarlo para formateo y rescate de datos.", "plancha": "Calentar parejo para despegar la pantalla pegada sin forzarla.", "microscopio": "Ver pines, soldaduras y daños de placa que no se ven a simple vista.", "alcohol": "Limpiar placa, puerto de carga y contactos.", "pasta": "Cambiar la pasta térmica del procesador cuando se calienta.", "aire": "Sacar el polvo de ventiladores y disipadores.", "fuente": "Probar si la fuente entrega voltaje o si la falla es de placa.", "ssd": "Descartar si la falla es disco o memoria antes de cobrar la pieza.", "caja": "Guardar los tornillos en orden por equipo para no perderlos.", "guante": "Trabajar placas sin quemarlas con estática.", "linterna": "Iluminar puertos, placas e interiores oscuros.", "maletin": "Llevar las herramientas ordenadas a domicilio.", "llave": "Apretar/aflojar y hacer reparaciones generales del taller.", "mm400": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "truper-set": "Abrir celulares y computadoras con la punta exacta, sin barrer tornillos.", "truper-3": "Quitar/poner tornillos Phillips pequeños de celulares y laptops.", "cajas-org": "Guardar los tornillos en orden por equipo para no perderlos.", "imantador": "Imantar la punta del desarmador para que agarre los tornillitos, o desimantarla cuando no debe atraer.", "usb-boot": "Instalar Windows limpio, respaldar y pasar programas y drivers.", "ssd-m2-wd": "Cambiar o mejorar a SSD en laptops para más velocidad.", "microsd-adata": "Ampliar almacenamiento y pasar archivos en celulares y tablets.", "ssd-kingston": "Cambiar a SSD en computadoras con disco lento.", "disco-ext": "Respaldar fotos y documentos antes de formatear."};
+var TOOLS_USES={"destornillador": "Abrir el equipo y quitar/poner tornillos sin barrerlos.", "pinzas": "Agarrar tornillos, flex y conectores pequeños sin dañar la placa.", "ventosa": "Levantar la pantalla o la tapa trasera sin rayar ni quebrar el marco.", "calor": "Ablandar pegamento y soldar/desoldar componentes con aire caliente.", "cautin": "Soldar pines, puerto de carga y componentes pequeños de placa.", "multimetro": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "usb": "Medir la corriente de carga o usarlo para formateo y rescate de datos.", "plancha": "Calentar parejo para despegar la pantalla pegada sin forzarla.", "microscopio": "Ver pines, soldaduras y daños de placa que no se ven a simple vista.", "alcohol": "Limpiar placa, puerto de carga y contactos.", "pasta": "Cambiar la pasta térmica del procesador cuando se calienta.", "aire": "Sacar el polvo de ventiladores y disipadores.", "fuente": "Probar si la fuente entrega voltaje o si la falla es de placa.", "ssd": "Descartar si la falla es disco o memoria antes de cobrar la pieza.", "caja": "Guardar los tornillos en orden por equipo para no perderlos.", "guante": "Trabajar placas sin quemarlas con estática.", "linterna": "Iluminar puertos, placas e interiores oscuros.", "maletin": "Llevar las herramientas ordenadas a domicilio.", "llave": "Apretar/aflojar y hacer reparaciones generales del taller.", "mm400": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "truper-set": "Abrir celulares y computadoras con la punta exacta, sin barrer tornillos.", "truper-3": "Quitar/poner tornillos Phillips pequeños de celulares y laptops.", "cajas-org": "Guardar los tornillos en orden por equipo para no perderlos.", "imantador": "Imantar la punta del desarmador para que agarre los tornillitos, o desimantarla cuando no debe atraer.", "usb-boot": "Instalar Windows limpio, respaldar y pasar programas y drivers.", "ssd-m2-wd": "Cambiar o mejorar a SSD en laptops para más velocidad.", "microsd-adata": "Ampliar almacenamiento y pasar archivos en celulares y tablets.", "ssd-kingston": "Cambiar a SSD en computadoras con disco lento.", "disco-ext": "Respaldar fotos y documentos antes de formatear.", "kit-apertura": "Abrir celulares y tablets sin rayar ni romper, separando pantallas y tapas.", "ch341a": "Leer y escribir el BIOS de laptops y PCs, y recuperar equipos que no encienden.", "adaptador-18v": "Programar chips BIOS de 1.8V sin quemarlos con 3.3V directo.", "sockets-sop": "Conectar chips BIOS de distintos tamaños y pines al programador CH341A.", "pinza-sop8": "Leer y escribir el chip BIOS sin desoldarlo de la placa."};
 
-/* ===== WEX FIX v1.2: herramientas, entrada de cliente, respaldo ===== */
+/* ===== WEX FIX v1.3: herramientas, entrada de cliente, respaldo ===== */
 var TOOLS_KEY="wexfix-herramientas-v1";
 var tools=[]; var toolIconSel="destornillador"; var toolCat="all";
 try{ var _tr=localStorage.getItem(TOOLS_KEY); if(_tr){ var _tp=JSON.parse(_tr); if(Array.isArray(_tp)&&_tp.length) tools=_tp; } }catch(e){}
 if(!tools.length){ tools=TOOLS_DEFAULT.slice(); }
 function saveTools(){ try{ localStorage.setItem(TOOLS_KEY, JSON.stringify(tools)); }catch(e){} }
-/* v1.2: si el navegador ya tenía guardada la plantilla vieja (20), agrega arriba
-   las 5 herramientas reales de Wex que faltan, sin duplicar y sin borrar sus cambios. */
+/* v1.3: si el navegador ya tenía guardada la lista vieja, agrega arriba
+   las herramientas reales de Wex que faltan, sin duplicar y sin borrar sus cambios. */
 (function mergeRealTools(){ var changed=false; for(var i=TOOLS_REAL.length-1;i>=0;i--){ var r=TOOLS_REAL[i]; var found=false; for(var j=0;j<tools.length;j++){ if(tools[j].name===r.name){ found=true; break; } } if(!found){ tools.unshift({icon:r.icon,name:r.name,cat:r.cat,use:r.use,specs:r.specs,status:r.status,priority:r.priority,price:r.price}); changed=true; } } if(changed) saveTools(); })();
 function toolIconName(k){ var el=document.querySelector('.icon-pick-btn[data-icon="'+k+'"]'); return el?el.getAttribute("title"):"Herramienta"; }
 function suggestUse(name, icon){
