@@ -492,6 +492,86 @@ var TOOLS_REAL=[
   "status": "Tengo",
   "priority": "Alta",
   "price": ""
+ },
+ {
+  "icon": "pulsera-esd",
+  "name": "Pulsera antiestática ESD",
+  "cat": "General",
+  "use": "Descargar la estática del cuerpo antes de tocar placas y chips, para no dañar los componentes sensibles.",
+  "specs": "Pulsera antiestática ESD · banda negra con velcro · placa amarilla · cable espiral negro · pinza cocodrilo metálica",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ },
+ {
+  "icon": "cautin-pretul",
+  "name": "Cautín Pretul tipo lápiz 30W",
+  "cat": "Celulares",
+  "use": "Soldar y desoldar componentes, cables, centros de carga y pines.",
+  "specs": "Pretul · cautín tipo lápiz · 30 W · mango negro con etiqueta amarilla · cable negro · clavija de 2 patas",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ },
+ {
+  "icon": "pasta-siler",
+  "name": "Pasta para soldar SILER",
+  "cat": "Celulares",
+  "use": "Pasta/flux para que la soldadura corra y pegue bien y para limpiar la punta del cautín.",
+  "specs": "SILER · pasta para soldar · lata azul/blanca",
+  "status": "Tengo",
+  "priority": "Media",
+  "price": ""
+ },
+ {
+  "icon": "pelacables",
+  "name": "Pelacables para cable de red/coaxial x2",
+  "cat": "Computadoras",
+  "use": "Pelar y cortar cable de red, coaxial y cableado en general sin dañar los hilos.",
+  "specs": "2 pelacables/cortadores negros para cable · uno con cuchillas visibles · para cable de red/coaxial",
+  "status": "Tengo",
+  "priority": "Media",
+  "price": ""
+ },
+ {
+  "icon": "estuche-phoenix",
+  "name": "Estuche Phoenix Contact",
+  "cat": "General",
+  "use": "Guardar y transportar las herramientas Phoenix Contact ordenadas y protegidas.",
+  "specs": "Phoenix Contact · estuche negro con cierre · ribete verde azulado · ventanilla para tarjeta",
+  "status": "Tengo",
+  "priority": "Baja",
+  "price": ""
+ },
+ {
+  "icon": "crimpadora-phoenix",
+  "name": "Crimpadora Phoenix Contact CRIMPFOX CENTRUS 6S",
+  "cat": "General",
+  "use": "Crimpar terminales/punteras en cables, para que queden firmes y sin hilos sueltos.",
+  "specs": "Phoenix Contact CRIMPFOX CENTRUS 6S · negra/verde azulado · Made in Sweden",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ },
+ {
+  "icon": "punteras",
+  "name": "Terminales / punteras para cable",
+  "cat": "General",
+  "use": "Poner la puntera en la punta del cable antes de crimpar o conectar, para que no se deshilache y el contacto quede firme.",
+  "specs": "Punteras huecas para cable · bolsas con punteras azules · caja roja con punteras blancas, rojas, negras y azules",
+  "status": "Tengo",
+  "priority": "Media",
+  "price": ""
+ },
+ {
+  "icon": "fusibles-phoenix",
+  "name": "Fusibles Phoenix Contact CM-SI-2AF (10 pcs)",
+  "cat": "General",
+  "use": "Repuesto de fusible de 2A para protección de equipos y circuitos.",
+  "specs": "Phoenix Contact CM-SI-2AF · 10 pcs · Ord.No. 25 39 02 7 · Ch.No. 3009428311 · Date: 2021-03-11 · Made in Germany",
+  "status": "Tengo",
+  "priority": "Media",
+  "price": ""
  }
 ];
 var TOOLS_TEMPLATE=[
@@ -677,15 +757,15 @@ var TOOLS_TEMPLATE=[
  }
 ];
 var TOOLS_DEFAULT=TOOLS_REAL.concat(TOOLS_TEMPLATE);
-var TOOLS_USES={"destornillador": "Abrir el equipo y quitar/poner tornillos sin barrerlos.", "pinzas": "Agarrar tornillos, flex y conectores pequeños sin dañar la placa.", "ventosa": "Levantar la pantalla o la tapa trasera sin rayar ni quebrar el marco.", "calor": "Ablandar pegamento y soldar/desoldar componentes con aire caliente.", "cautin": "Soldar pines, puerto de carga y componentes pequeños de placa.", "multimetro": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "usb": "Medir la corriente de carga o usarlo para formateo y rescate de datos.", "plancha": "Calentar parejo para despegar la pantalla pegada sin forzarla.", "microscopio": "Ver pines, soldaduras y daños de placa que no se ven a simple vista.", "alcohol": "Limpiar placa, puerto de carga y contactos.", "pasta": "Cambiar la pasta térmica del procesador cuando se calienta.", "aire": "Sacar el polvo de ventiladores y disipadores.", "fuente": "Probar si la fuente entrega voltaje o si la falla es de placa.", "ssd": "Descartar si la falla es disco o memoria antes de cobrar la pieza.", "caja": "Guardar los tornillos en orden por equipo para no perderlos.", "guante": "Trabajar placas sin quemarlas con estática.", "linterna": "Iluminar puertos, placas e interiores oscuros.", "maletin": "Llevar las herramientas ordenadas a domicilio.", "llave": "Apretar/aflojar y hacer reparaciones generales del taller.", "mm400": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "truper-set": "Abrir celulares y computadoras con la punta exacta, sin barrer tornillos.", "truper-3": "Quitar/poner tornillos Phillips pequeños de celulares y laptops.", "cajas-org": "Guardar los tornillos en orden por equipo para no perderlos.", "imantador": "Imantar la punta del desarmador para que agarre los tornillitos, o desimantarla cuando no debe atraer.", "usb-boot": "Instalar Windows limpio, respaldar y pasar programas y drivers.", "ssd-m2-wd": "Cambiar o mejorar a SSD en laptops para más velocidad.", "microsd-adata": "Ampliar almacenamiento y pasar archivos en celulares y tablets.", "ssd-kingston": "Cambiar a SSD en computadoras con disco lento.", "disco-ext": "Respaldar fotos y documentos antes de formatear.", "kit-apertura": "Abrir celulares y tablets sin rayar ni romper, separando pantallas y tapas.", "ch341a": "Leer y escribir el BIOS de laptops y PCs, y recuperar equipos que no encienden.", "adaptador-18v": "Programar chips BIOS de 1.8V sin quemarlos con 3.3V directo.", "sockets-sop": "Conectar chips BIOS de distintos tamaños y pines al programador CH341A.", "pinza-sop8": "Leer y escribir el chip BIOS sin desoldarlo de la placa."};
+var TOOLS_USES={"destornillador": "Abrir el equipo y quitar/poner tornillos sin barrerlos.", "pinzas": "Agarrar tornillos, flex y conectores pequeños sin dañar la placa.", "ventosa": "Levantar la pantalla o la tapa trasera sin rayar ni quebrar el marco.", "calor": "Ablandar pegamento y soldar/desoldar componentes con aire caliente.", "cautin": "Soldar pines, puerto de carga y componentes pequeños de placa.", "multimetro": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "usb": "Medir la corriente de carga o usarlo para formateo y rescate de datos.", "plancha": "Calentar parejo para despegar la pantalla pegada sin forzarla.", "microscopio": "Ver pines, soldaduras y daños de placa que no se ven a simple vista.", "alcohol": "Limpiar placa, puerto de carga y contactos.", "pasta": "Cambiar la pasta térmica del procesador cuando se calienta.", "aire": "Sacar el polvo de ventiladores y disipadores.", "fuente": "Probar si la fuente entrega voltaje o si la falla es de placa.", "ssd": "Descartar si la falla es disco o memoria antes de cobrar la pieza.", "caja": "Guardar los tornillos en orden por equipo para no perderlos.", "guante": "Trabajar placas sin quemarlas con estática.", "linterna": "Iluminar puertos, placas e interiores oscuros.", "maletin": "Llevar las herramientas ordenadas a domicilio.", "llave": "Apretar/aflojar y hacer reparaciones generales del taller.", "mm400": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "truper-set": "Abrir celulares y computadoras con la punta exacta, sin barrer tornillos.", "truper-3": "Quitar/poner tornillos Phillips pequeños de celulares y laptops.", "cajas-org": "Guardar los tornillos en orden por equipo para no perderlos.", "imantador": "Imantar la punta del desarmador para que agarre los tornillitos, o desimantarla cuando no debe atraer.", "usb-boot": "Instalar Windows limpio, respaldar y pasar programas y drivers.", "ssd-m2-wd": "Cambiar o mejorar a SSD en laptops para más velocidad.", "microsd-adata": "Ampliar almacenamiento y pasar archivos en celulares y tablets.", "ssd-kingston": "Cambiar a SSD en computadoras con disco lento.", "disco-ext": "Respaldar fotos y documentos antes de formatear.", "kit-apertura": "Abrir celulares y tablets sin rayar ni romper, separando pantallas y tapas.", "ch341a": "Leer y escribir el BIOS de laptops y PCs, y recuperar equipos que no encienden.", "adaptador-18v": "Programar chips BIOS de 1.8V sin quemarlos con 3.3V directo.", "sockets-sop": "Conectar chips BIOS de distintos tamaños y pines al programador CH341A.", "pinza-sop8": "Leer y escribir el chip BIOS sin desoldarlo de la placa.", "pulsera-esd": "Descargar la estática del cuerpo antes de tocar placas y chips sensibles.", "cautin-pretul": "Soldar y desoldar componentes, cables, centros de carga y pines.", "pasta-siler": "Pasta/flux para que la soldadura corra y pegue bien.", "pelacables": "Pelar y cortar cable de red y coaxial sin dañar los hilos.", "estuche-phoenix": "Guardar y transportar las herramientas Phoenix Contact ordenadas.", "crimpadora-phoenix": "Crimpar terminales/punteras en cables para que queden firmes.", "punteras": "Poner la puntera en la punta del cable antes de crimpar o conectar.", "fusibles-phoenix": "Repuesto de fusible de 2A para protección de equipos y circuitos."};
 
-/* ===== WEX FIX v1.3: herramientas, entrada de cliente, respaldo ===== */
+/* ===== WEX FIX v1.4: herramientas, entrada de cliente, respaldo ===== */
 var TOOLS_KEY="wexfix-herramientas-v1";
 var tools=[]; var toolIconSel="destornillador"; var toolCat="all";
 try{ var _tr=localStorage.getItem(TOOLS_KEY); if(_tr){ var _tp=JSON.parse(_tr); if(Array.isArray(_tp)&&_tp.length) tools=_tp; } }catch(e){}
 if(!tools.length){ tools=TOOLS_DEFAULT.slice(); }
 function saveTools(){ try{ localStorage.setItem(TOOLS_KEY, JSON.stringify(tools)); }catch(e){} }
-/* v1.3: si el navegador ya tenía guardada la lista vieja, agrega arriba
+/* v1.4: si el navegador ya tenía guardada la lista vieja, agrega arriba
    las herramientas reales de Wex que faltan, sin duplicar y sin borrar sus cambios. */
 (function mergeRealTools(){ var changed=false; for(var i=TOOLS_REAL.length-1;i>=0;i--){ var r=TOOLS_REAL[i]; var found=false; for(var j=0;j<tools.length;j++){ if(tools[j].name===r.name){ found=true; break; } } if(!found){ tools.unshift({icon:r.icon,name:r.name,cat:r.cat,use:r.use,specs:r.specs,status:r.status,priority:r.priority,price:r.price}); changed=true; } } if(changed) saveTools(); })();
 function toolIconName(k){ var el=document.querySelector('.icon-pick-btn[data-icon="'+k+'"]'); return el?el.getAttribute("title"):"Herramienta"; }
