@@ -1,4 +1,4 @@
-# WEX FIX — app del taller (v1.3)
+# WEX FIX — app del taller (v1.4)
 
 Una sola app para todo el taller: entrada de cliente, diagnóstico paso a paso,
 precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y garantía, y guías.
@@ -116,3 +116,22 @@ precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y g
 - El merge por nombre agrega las 5 nuevas arriba de la lista guardada, sin
   duplicar y sin borrar cambios del usuario. El archivo único se regenera con
   build-single.py (reproduce el v1.2 byte a byte).
+
+## v1.4 — soldadura, antiestática y Phoenix Contact (28 nov 2026)
+- 8 más como TENGO: pulsera antiestática ESD (banda negra con velcro, placa
+  amarilla, cable espiral negro, pinza cocodrilo, para descargar la estática
+  antes de tocar placas/chips); cautín Pretul tipo lápiz 30W (mango negro con
+  etiqueta amarilla, clavija de 2 patas, para soldar/desoldar componentes,
+  cables, centros de carga y pines); pasta para soldar SILER (lata azul/blanca,
+  flux para que la soldadura corra y pegue bien); 2 pelacables/cortadores negros
+  para cable de red/coaxial (uno con cuchillas visibles); estuche Phoenix Contact
+  negro con cierre, ribete verde azulado y ventanilla para tarjeta; crimpadora
+  Phoenix Contact CRIMPFOX CENTRUS 6S (negra/verde azulado, Made in Sweden);
+  terminales/punteras huecas para cable (bolsas azules y caja roja con punteras
+  blancas, rojas, negras y azules); fusibles Phoenix Contact CM-SI-2AF, 10 pcs
+  (Ord.No. 25 39 02 7, Ch.No. 3009428311, Date: 2021-03-11, Made in Germany,
+  repuesto de fusible de 2A). Cada uno con su dibujo SVG fiel, especificaciones
+  solo de la foto y "Se usa para". Sin precios inventados.
+- El merge por nombre agrega las 8 nuevas arriba de la lista guardada, sin
+  duplicar y sin borrar cambios del usuario. El archivo único se regenera con
+  build-single.py.
