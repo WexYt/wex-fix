@@ -1,4 +1,4 @@
-# WEX FIX — app del taller (v1.6)
+# WEX FIX — app del taller (v1.7)
 
 Una sola app para todo el taller: entrada de cliente, diagnóstico paso a paso,
 precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y garantía, y guías.
@@ -55,14 +55,16 @@ precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y g
   de un equipo a otro usa Inicio → Exportar respaldo (.json) → Importar en el
   otro dispositivo.
 - Precios reales WEX FIX 2026. Venta de piezas = costo Mercado Libre × 1.45.
-- Herramientas: 35 en total — 15 reales de Wex al inicio (multímetro Klein Tools
+- Herramientas: 43 en total — 23 reales de Wex (multímetro Klein Tools
   MM400, juego de desarmadores Truper, 3 desarmadores Truper Phillips #000/#00/#1,
   2 cajas organizadoras transparentes, 2 memorias USB booteables para Windows,
   SSD Western Digital M.2 512GB, microSD ADATA 512GB, SSD Kingston SA400S37/240G
   240GB, disco duro externo / enclosure USB 3.0, imantador/desimantador para
   desarmadores, kit de apertura para celulares, programador CH341A Mini Programmer,
-  adaptador 1.8V para CH341A, adaptadores y sockets SOP para CH341A y pinza de
-  prueba SOP8 con cable) en "Tengo", y la plantilla de 20 típicas, todas "Por confirmar". Precios aproximados por verificar, con dibujos
+  adaptador 1.8V para CH341A, adaptadores y sockets SOP para CH341A, pinza de
+  prueba SOP8 con cable, pulsera antiestática ESD, cautín Pretul 30W, pasta SILER,
+  2 pelacables, estuche Phoenix Contact, crimpadora CRIMPFOX CENTRUS 6S,
+  terminales/punteras y fusibles CM-SI-2AF) en "Tengo", y la plantilla de 20 típicas, todas "Por confirmar". Precios aproximados por verificar, con dibujos
   digitales SVG fieles (sin fotos). Sin precios inventados para las reales.
 - Stickers y garantía: 5 ideas de sticker, papel de garantía (15 días en software),
   cláusulas SRJTEK y mensaje al proveedor.
@@ -176,3 +178,53 @@ precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y g
   ahora dice "🖨️ Imprimir etiqueta".
 - Sin cambios de contenido: 24 servicios, 318 pantallas, 43 herramientas
   (23 Tengo + 20 Por confirmar), logo nuevo v1.5, mismas claves.
+
+## v1.7 — compañera diaria + diseño y marketing pulidos (28 nov 2026)
+- Visión de Wex: "más que una aplicación, es una herramienta súper útil, que
+  sea parte de mí". La abre cada mañana, registra cada cliente, diagnostica,
+  cobra y entrega, todo en un solo lugar. El flujo diario es la prioridad:
+  Inicio ya no es solo presentación, es su tablero de trabajo.
+- **Hoy en el taller (Inicio, lo primero):** vencidas, para hoy, listas para
+  recoger y total por cobrar, con la lista de los 5 equipos urgentes
+  (vencida / hoy / listo) y botón a Entregas. Se actualiza solo con cada
+  cambio de entregas.
+- **Acciones rápidas:** 5 botones grandes — Nueva entrada (baja al formulario
+  y enfoca Cliente), Diagnosticar, Precios, Entregas, Stickers y garantía.
+- **Entrada de cliente simplificada:** solo lo esencial visible (cliente,
+  WhatsApp, equipo, falla, servicio, fecha prometida — ya viene en hoy —,
+  total, anticipo); "Desde cuándo / se cayó o se mojó / tipo / notas" queda
+  plegado en "Más detalles (opcional)". Tipo por defecto: Reparación. Al
+  guardar, la fecha vuelve a hoy. Botón "Diagnosticar esta falla" junto al
+  de guardar.
+- **Diagnóstico → precio → entrega:** en Diagnóstico hay botones "Ver precio
+  de la reparación" y "Registrar en Entregas". En cada entrega, botón
+  "🏷️ Sellar con garantía" que salta a Stickers y garantía en un toque. Los
+  atajos ahora usan un listener delegado, así funcionan también en botones
+  creados después (entregas, diagnóstico).
+- **Corrección de persistencia (bug real):** `STORAGE_KEY` nunca estaba
+  definido en app.js — `loadData()` y `saveData()` caían en su try/catch y
+  precios y entregas NO se guardaban entre recargas. Ahora es
+  `var STORAGE_KEY="taller-precios-entregas-v1"` (la misma clave documentada,
+  sin cambiar claves ni migrar nada). Verificado con prueba de ida y vuelta
+  en Node (guardar → recargar → el precio editado sigue ahí).
+- **Tipografía (capturas 14:36-14:37):** el CSS pedía Archivo, Inter e
+  IBM Plex Mono, fuentes que nunca se cargan (app 100% offline, sin Google
+  Fonts) y el navegador caía a sustitutos monoespaciados. Ahora todo usa la
+  pila del sistema, cuerpo 16px con interlineado 1.6, títulos con jerarquía
+  clara, números tabulares, y sin texto cortado: `overflow-wrap:anywhere` en
+  textos largos (el enlace wa.me/message/NURRQPDPGK4JO1 ya no se sale de la
+  etiqueta), `min-width:0` en hijos de flex/grid y más padding en tarjetas.
+  Encabezado negro fijo #111111 intacto, verificado legible en modo oscuro.
+- **Marketing (solo hechos reales, nada inventado):** hero "Tu celular y tu
+  compu, reparados hoy" con CTA grande de WhatsApp; "Cómo trabajamos" en 4
+  pasos (su flujo real); "Qué reparamos" con sus servicios del póster;
+  Paquete Full $550 Reforma / $650 Jalpa centro con visita; distintivos de
+  confianza (garantía 15 días en software, sticker intacto = garantía válida,
+  servicio a domicilio, 318 piezas en inventario). Sin reseñas, conteos ni
+  promesas inventadas.
+- Texto viejo corregido: la intro de Herramientas decía "10 herramientas
+  reales" (era de v1.2); ahora dice 23 reales, como corresponde. README
+  también actualizado (43 herramientas: 23 Tengo + 20 Por confirmar).
+- Sin cambios de contenido: 24 servicios (ningún precio tocado), 318
+  pantallas, 43 herramientas (23 Tengo + 20 Por confirmar), logo v1.5,
+  mismas claves de localStorage. No publicado en GitHub (pendiente).

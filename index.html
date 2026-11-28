@@ -45,7 +45,7 @@
 <div class="brand-text"><h1>WEX <span>FIX</span></h1>
 <p class="brand-tag">Reparación electrónica avanzada</p>
 <p class="brand-meta">📍 Jalpa de Méndez, Tabasco · WhatsApp: 938 116 8388</p></div>
-<div class="brand-side"><span class="badge">WEX FIX · v1.6</span><a class="btn wa-btn" href="https://wa.me/message/NURRQPDPGK4JO1" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+<div class="brand-side"><span class="badge">WEX FIX · v1.7</span><a class="btn wa-btn" href="https://wa.me/message/NURRQPDPGK4JO1" target="_blank" rel="noopener">💬 WhatsApp</a></div>
 </header>
 <div class="stats">
 <div class="stat"><b id="statServices">0</b><span>servicios en tu lista</span></div>
@@ -65,36 +65,66 @@
 </nav>
 
 <section id="panel-inicio" class="panel active">
-<div class="hero-app"><h2>¿Qué equipo llegó <span>hoy?</span></h2><p>Regístralo aquí en menos de un minuto. La app te pregunta lo mismo que en el mostrador y ya queda en Entregas con anticipo, resto y fecha prometida.</p></div>
+<div class="hero-app hero-compact"><p class="hero-eyebrow">WEX FIX · Jalpa de Méndez, Tabasco</p><h2>Tu celular y tu compu, <span>reparados hoy.</span></h2><p>Pantallas, baterías, centros de carga, software, placas y mantenimiento. Te decimos el precio antes de reparar y te lo entregamos sellado con garantía.</p><div class="actions hero-cta"><a class="btn wa-btn btn-big" href="https://wa.me/message/NURRQPDPGK4JO1" target="_blank" rel="noopener">💬 Escríbenos por WhatsApp</a><button class="btn btn-ghost btn-big" type="button" data-goto-tab="precios">Ver precios</button></div></div>
 <img class="brand-banner logo-nuevo" src="assets/branding/logo-horizontal.jpg" alt="WEX FIX — Reparación electrónica avanzada">
-<div class="services-cards">
-<div class="card svc-card"><h3>📱 CELULARES</h3><ul><li>Pantallas</li><li>Marcos</li><li>Baterías</li><li>Centros de carga</li><li>Software</li></ul></div>
-<div class="card svc-card"><h3>⚙️ COMPUTADORAS &amp; MÁS</h3><ul><li>Placas</li><li>Limpieza</li><li>Mantenimiento</li><li>Microsoldadura</li><li>Electrónica en general</li></ul></div>
+<h2 class="section-title">Hoy en el taller</h2>
+<div class="today-grid">
+<div class="dash-card is-overdue"><b id="dashOverdue">0</b><span>vencidas</span></div>
+<div class="dash-card is-today"><b id="dashToday">0</b><span>para hoy</span></div>
+<div class="dash-card is-ready"><b id="dashReady">0</b><span>listos para recoger</span></div>
+<div class="dash-card is-due"><b id="dashDue">$0</b><span>por cobrar</span></div>
 </div>
-<p class="svc-foot">Mantenimiento y limpieza profesional</p>
-<img class="brand-banner" src="assets/branding/servicios-poster.jpg" alt="Póster de servicios WEX FIX: celulares y computadoras">
-<div class="card form" style="margin-bottom:16px">
-<h3>🏷️ Stickers y garantía</h3>
-<p>Los 5 stickers para resellar la caja de la pieza, los códigos QR, la etiqueta para imprimir y el papel de garantía de 15 días en software.</p>
-<div class="actions"><button class="btn btn-dark" type="button" data-goto-tab="stickers">Ver stickers y garantía →</button></div>
+<p class="dash-note" id="dashNote">Sin equipos registrados todavía.</p>
+<div class="dash-list" id="dashList"></div>
+<div class="actions"><button class="btn btn-dark" type="button" data-goto-tab="entregas">Ver todas en Entregas →</button></div>
+<h2 class="section-title">Acciones rápidas</h2>
+<div class="quick-grid">
+<button class="btn btn-primary btn-big" type="button" id="qaNewEntry">＋ Nueva entrada</button>
+<button class="btn btn-dark btn-big" type="button" data-goto-tab="diagnostico">🔍 Diagnosticar</button>
+<button class="btn btn-dark btn-big" type="button" data-goto-tab="precios">💲 Precios</button>
+<button class="btn btn-dark btn-big" type="button" data-goto-tab="entregas">📦 Entregas</button>
+<button class="btn btn-ghost btn-big" type="button" data-goto-tab="stickers">🏷️ Stickers y garantía</button>
 </div>
-<div class="card form">
-<h3>Entrada de cliente</h3><p>Foto del equipo (tú la tomas aparte) + estos datos. Se guarda solo, sin internet.</p>
+<div class="card form" id="entradaForm">
+<h3>Entrada de cliente</h3><p>Foto del equipo (tú la tomas aparte) + estos datos. Se guarda solo, sin internet, y pasa directo a Entregas.</p>
 <div class="form-grid">
 <input id="eClient" placeholder="Cliente * — ej. Juan Pérez">
 <input id="ePhone" placeholder="WhatsApp (opcional)">
 <input id="eDevice" class="full" placeholder="Equipo * — ej. Samsung A14, HP Laptop 15&quot;">
 <input id="eFault" class="full" placeholder="¿Qué falla tiene? — ej. no carga, pantalla rota">
-<input id="eSince" placeholder="¿Desde cuándo? — ej. ayer, hace una semana">
-<select id="eDamage"><option value="">¿Se cayó o se mojó?</option><option>No, nada de eso</option><option>Se cayó / se golpeó</option><option>Se mojó / humedad</option><option>Se cayó y se mojó</option></select>
-<select id="eType"><option>Revisión</option><option>Reparación</option><option>Formateo</option><option>Cambio de pieza</option></select>
-<input id="eWhen" type="date" aria-label="Para cuándo lo necesita">
 <select id="eService"></select>
+<input id="eWhen" type="date" aria-label="Para cuándo lo necesita">
 <input id="eTotal" type="number" min="0" placeholder="Total $ (MXN)">
 <input id="eAdvance" type="number" min="0" placeholder="Anticipo $ (MXN)">
+<details class="full entry-more"><summary>Más detalles (opcional)</summary><div class="form-grid">
+<input id="eSince" placeholder="¿Desde cuándo? — ej. ayer, hace una semana">
+<select id="eDamage"><option value="">¿Se cayó o se mojó?</option><option>No, nada de eso</option><option>Se cayó / se golpeó</option><option>Se mojó / humedad</option><option>Se cayó y se mojó</option></select>
+<select id="eType"><option>Reparación</option><option>Revisión</option><option>Formateo</option><option>Cambio de pieza</option></select>
 <textarea id="eNotes" class="full" rows="2" placeholder="Notas: contraseña, accesorios que dejó, etc."></textarea>
+</div></details>
 </div>
-<div class="actions"><button class="btn btn-teal" id="eAddBtn">Guardar y pasar a Entregas</button></div>
+<div class="actions"><button class="btn btn-teal btn-big" id="eAddBtn">Guardar y pasar a Entregas</button><button class="btn btn-ghost btn-big" type="button" data-goto-tab="diagnostico">🔍 Diagnosticar esta falla</button></div>
+</div>
+<h2 class="section-title">Cómo trabajamos</h2>
+<div class="how-grid">
+<div class="card how-step"><b>1</b><h3>Mándanos foto o trae el equipo</h3><p>Cuéntanos qué falla y para cuándo lo necesitas.</p></div>
+<div class="card how-step"><b>2</b><h3>Diagnóstico y precio</h3><p>Te decimos qué tiene y cuánto cuesta antes de tocarlo.</p></div>
+<div class="card how-step"><b>3</b><h3>Lo reparamos</h3><p>Con piezas en stock y prueba antes de entregar.</p></div>
+<div class="card how-step"><b>4</b><h3>Entrega sellada con garantía</h3><p>En su caja resellada con sticker WEX FIX y papel de garantía de 15 días en software.</p></div>
+</div>
+<h2 class="section-title">Qué reparamos</h2>
+<div class="services-cards">
+<div class="card svc-card"><h3>📱 CELULARES</h3><ul><li>Pantallas</li><li>Marcos</li><li>Baterías</li><li>Centros de carga</li><li>Software</li></ul></div>
+<div class="card svc-card"><h3>⚙️ COMPUTADORAS &amp; MÁS</h3><ul><li>Placas</li><li>Limpieza</li><li>Mantenimiento</li><li>Microsoldadura</li><li>Electrónica en general</li></ul></div>
+</div>
+<p class="svc-foot">Mantenimiento y limpieza profesional</p>
+<div class="card offer-card"><h3>Paquete Full</h3><p><b>$550</b> en Reforma · <b>$650</b> hasta Jalpa centro, ya con visita a domicilio.</p></div>
+<div class="trust-row"><span>✅ Garantía de 15 días en software</span><span>🏷️ Sticker intacto = garantía válida</span><span>🚚 Servicio a domicilio</span><span>🗂️ 318 piezas en inventario</span></div>
+<img class="brand-banner" src="assets/branding/servicios-poster.jpg" alt="Póster de servicios WEX FIX: celulares y computadoras">
+<div class="card form" style="margin-bottom:16px">
+<h3>🏷️ Stickers y garantía</h3>
+<p>Los 5 stickers para resellar la caja de la pieza, los códigos QR, la etiqueta para imprimir y el papel de garantía de 15 días en software.</p>
+<div class="actions"><button class="btn btn-dark" type="button" data-goto-tab="stickers">Ver stickers y garantía →</button></div>
 </div>
 <div class="card form" style="margin-top:16px">
 <h3>Respaldo: pasar la app a otro dispositivo</h3>
@@ -116,7 +146,7 @@
 <button type="button" id="dev-pc" aria-pressed="false">💻 Computadora</button>
 </div>
 <div class="wz-status" id="wz-status">Elige un síntoma para comenzar</div>
-<div id="wz-body" aria-live="polite" style="margin-top:14px"></div></div>
+<div id="wz-body" aria-live="polite" style="margin-top:14px"></div><div class="actions"><button class="btn btn-primary" type="button" data-goto-tab="precios">💲 Ver precio de la reparación</button><button class="btn btn-dark" type="button" data-goto-tab="entregas">📦 Registrar en Entregas</button></div></div>
 <div class="diag-box"><h3>El orden que nunca cambia</h3><p>El asistente de arriba aplica este mismo orden a cada falla.</p>
 <div class="phases">
 <div class="phase"><div class="pn">01</div><div class="pc"><h3>Escucha y registra</h3><p>Reproduce la falla frente al cliente y anótala: <b>cuándo empezó, si hubo golpe, líquido, una actualización o una reparación anterior</b>.</p></div></div>
@@ -300,7 +330,7 @@
 </section>
 
 <section id="panel-herramientas" class="panel">
-<div class="diag-box"><h3>🧰 Herramientas — dibujos digitales, sin fotos</h3><p>Cada herramienta lleva su dibujo digital + nombre + <b>para qué se usa</b>. Arriba van tus <b>10 herramientas reales</b> ya marcadas: multímetro Klein MM400, juego Truper, 3 desarmadores Truper, cajas organizadoras, USBs booteables, SSD WD M.2, microSD ADATA, SSD Kingston y disco externo e imantador/desimantador para desarmadores en <b>Tengo</b>. La plantilla trae otras 20 típicas, todas en <b>Por confirmar</b>: tú marcas cuáles ya tienes y cuáles te faltan. Los precios son <b>aproximados, por verificar</b>, no cotizaciones. Para añadir una, elige su icono digital de la lista — si subes una foto, no se usa como foto: se muestra el icono digital elegido.</p>
+<div class="diag-box"><h3>🧰 Herramientas — dibujos digitales, sin fotos</h3><p>Cada herramienta lleva su dibujo digital + nombre + <b>para qué se usa</b>. Arriba van tus <b>23 herramientas reales</b> ya marcadas: multímetro Klein MM400, juego Truper, 3 desarmadores Truper, cajas organizadoras, USBs booteables, SSD WD M.2, microSD ADATA, SSD Kingston y disco externo e imantador/desimantador para desarmadores en <b>Tengo</b>. La plantilla trae otras 20 típicas, todas en <b>Por confirmar</b>: tú marcas cuáles ya tienes y cuáles te faltan. Los precios son <b>aproximados, por verificar</b>, no cotizaciones. Para añadir una, elige su icono digital de la lista — si subes una foto, no se usa como foto: se muestra el icono digital elegido.</p>
 <p class="note" id="toolsSummary"></p></div>
 <div class="toolbar"><input type="search" id="toolsSearch" placeholder="Buscar herramienta… ej. multímetro, pasta" aria-label="Buscar herramienta"></div>
 <div class="chips" id="toolsChips" style="margin-bottom:14px">
