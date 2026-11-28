@@ -1,4 +1,4 @@
-# WEX FIX — app del taller (v1.2)
+# WEX FIX — app del taller (v1.3)
 
 Una sola app para todo el taller: entrada de cliente, diagnóstico paso a paso,
 precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y garantía, y guías.
@@ -55,12 +55,14 @@ precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y g
   de un equipo a otro usa Inicio → Exportar respaldo (.json) → Importar en el
   otro dispositivo.
 - Precios reales WEX FIX 2026. Venta de piezas = costo Mercado Libre × 1.45.
-- Herramientas: 30 en total — 10 reales de Wex al inicio (multímetro Klein Tools
+- Herramientas: 35 en total — 15 reales de Wex al inicio (multímetro Klein Tools
   MM400, juego de desarmadores Truper, 3 desarmadores Truper Phillips #000/#00/#1,
   2 cajas organizadoras transparentes, 2 memorias USB booteables para Windows,
   SSD Western Digital M.2 512GB, microSD ADATA 512GB, SSD Kingston SA400S37/240G
-  240GB, disco duro externo / enclosure USB 3.0 e imantador/desimantador para
-  desarmadores) en "Tengo", y la plantilla de 20 típicas, todas "Por confirmar". Precios aproximados por verificar, con dibujos
+  240GB, disco duro externo / enclosure USB 3.0, imantador/desimantador para
+  desarmadores, kit de apertura para celulares, programador CH341A Mini Programmer,
+  adaptador 1.8V para CH341A, adaptadores y sockets SOP para CH341A y pinza de
+  prueba SOP8 con cable) en "Tengo", y la plantilla de 20 típicas, todas "Por confirmar". Precios aproximados por verificar, con dibujos
   digitales SVG fieles (sin fotos). Sin precios inventados para las reales.
 - Stickers y garantía: 5 ideas de sticker, papel de garantía (15 días en software),
   cláusulas SRJTEK y mensaje al proveedor.
@@ -98,3 +100,19 @@ precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y g
   (serie 50026B7784870C78, DC +5.0V 1A) y disco duro externo / enclosure USB 3.0 negro
   con cable (marca no visible). Cada uno con su dibujo SVG fiel, especificaciones
   solo de la foto y "Se usa para".
+
+## v1.3 — kit de apertura y programador BIOS (28 nov 2026)
+- 5 más como TENGO: kit de apertura para celulares (2 spudgers azules, 3 púas
+  azul/naranja, tarjetas ayake / Disassembly Tool Card / de colores, pinzas de
+  plástico negras, cuchilla GB-5A "THE OPENING TOOL", navajas, extractor de SIM);
+  programador CH341A Mini Programmer (USB-A, socket ZIF TFXTDOL PAT.NO.3507448,
+  LEDs POWER/RUN, BIOS 25 SPI / EEPROM 24 I2C); adaptador 1.8V para CH341A (PCB
+  verde, socket verde azulado TFXTDOL PAT.NO.3201339, para no quemar los chips de
+  1.8V con 3.3V); adaptadores y sockets SOP para CH341A (SOP16-DIP8-300mil
+  OTS-28-1.27-04, SOP8 200-209mil OTS-20-1.27-01, SOP8/16 150mil OTS-16-03,
+  placas 25XXX y YFT-266 K78932b5); pinza de prueba SOP8 con cable de 8 hilos de
+  colores para leer el BIOS sin desoldar. Cada uno con su dibujo SVG fiel,
+  especificaciones solo de la foto y "Se usa para". Sin precios inventados.
+- El merge por nombre agrega las 5 nuevas arriba de la lista guardada, sin
+  duplicar y sin borrar cambios del usuario. El archivo único se regenera con
+  build-single.py (reproduce el v1.2 byte a byte).
