@@ -25,6 +25,7 @@ var defaultServices=[
  {id:18,cat:"Extras",name:"Servicio urgente",time:"Prioritario",price:""}
 ];
 
+var STORAGE_KEY="taller-precios-entregas-v1";
 var services=[]; var deliveries=[]; var nextId=100; var activeCat="all"; var activeStatus="all";
 function saveData(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({services:services,deliveries:deliveries,nextId:nextId})); }catch(e){} }
 function loadData(){
@@ -90,6 +91,37 @@ function updateStats(){
   $("statPending").textContent=deliveries.filter(function(d){return d.status!=="Entregado"}).length;
   $("statReady").textContent=deliveries.filter(function(d){return d.status==="Listo"}).length;
   renderDeliverySummary();
+  renderInicioDash();
+}
+/* v1.7 — "Hoy en el taller" (Inicio): lo urgente primero. Es el corazón de la
+   app como compañera diaria: vencidas, para hoy, listas para recoger y por cobrar. */
+function renderInicioDash(){
+  var o=$("dashOverdue"); if(!o) return;
+  var b=deliveryBuckets();
+  var ready=deliveries.filter(function(d){return d.status==="Listo"}).length;
+  var pending=deliveries.filter(function(d){return d.status!=="Entregado"}).length;
+  o.textContent=b.overdue.length;
+  $("dashToday").textContent=b.today.length;
+  $("dashReady").textContent=ready;
+  $("dashDue").textContent=money(totalPorCobrar());
+  $("dashNote").textContent=pending===0
+    ? "Sin equipos en el taller. Cuando entre un cliente, regístralo abajo y aparece aquí."
+    : "Tienes "+pending+(pending===1?" equipo":" equipos")+" en el taller · "+ready+(ready===1?" listo":" listos")+" para recoger.";
+  var items=deliveries.filter(function(d){
+    if(d.status==="Entregado") return false;
+    if(d.status==="Listo") return true;
+    var diff=dayDiff(d.date); return diff!==null&&diff<=0;
+  }).slice().sort(function(a,b){
+    function rank(d){ var diff=dayDiff(d.date); if(diff!==null&&diff<0) return 0; if(diff===0) return 1; return 2; }
+    var ra=rank(a), rb=rank(b); if(ra!==rb) return ra-rb;
+    return String(a.date||"9999").localeCompare(String(b.date||"9999"));
+  }).slice(0,5);
+  if(!items.length){ $("dashList").innerHTML='<div class="dash-empty">Nada pendiente para hoy. 🎉</div>'; return; }
+  $("dashList").innerHTML=items.map(function(d){
+    var diff=dayDiff(d.date);
+    var pill=d.status==="Listo"?'<span class="pill pill-listo">Listo</span>':(diff!==null&&diff<0?'<span class="pill pill-vencida">⚠ Vencida</span>':'<span class="pill pill-hoy">Hoy</span>');
+    return '<div class="dash-row"><div style="min-width:0"><strong>'+esc(d.client)+' — '+esc(d.device)+'</strong><small>'+esc(dateLabel(d.date))+' · '+esc(d.status)+'</small></div>'+pill+'</div>';
+  }).join("");
 }
 function dayDiff(iso){
   if(!iso) return null;
@@ -153,7 +185,7 @@ function renderDeliveries(){
     return '<article class="ticket'+ticketClass+'"><div class="ticket-top"><div><h4>'+esc(d.client)+' — '+esc(d.device)+'</h4><p>'+esc(d.service||"Sin servicio anotado")+(d.notes?' · '+esc(d.notes):'')+(d.phone?' · '+esc(d.phone):'')+'</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+urgencyPill+'<span class="pill '+pillClass+'">'+esc(d.status)+'</span></div></div>'
     +'<div class="ticket-meta"><div><label>Entrega</label><strong class="'+dateClass+'">'+esc(dateLabel(d.date))+'</strong></div><div><label>Total</label><strong>'+money(d.total)+'</strong></div><div><label>Anticipo</label><strong>'+money(d.advance)+'</strong></div><div><label>Resta por cobrar</label><strong>'+money(rest)+'</strong></div></div>'
     +'<div class="ticket-foot"><select data-status-id="'+d.id+'" aria-label="Cambiar estado"><option '+(d.status==="Recibido"?"selected":"")+'>Recibido</option><option '+(d.status==="En reparación"?"selected":"")+'>En reparación</option><option '+(d.status==="Listo"?"selected":"")+'>Listo</option><option '+(d.status==="Entregado"?"selected":"")+'>Entregado</option></select>'
-    +'<button class="btn btn-ghost" data-msg-id="'+d.id+'">Copiar aviso al cliente</button><button class="btn btn-ghost" data-del-delivery="'+d.id+'">Borrar</button></div></article>';
+    +'<button class="btn btn-ghost" data-msg-id="'+d.id+'">Copiar aviso al cliente</button><button class="btn btn-ghost" data-goto-tab="stickers">🏷️ Sellar con garantía</button><button class="btn btn-ghost" data-del-delivery="'+d.id+'">Borrar</button></div></article>';
   }).join("");
   document.querySelectorAll("[data-status-id]").forEach(function(sel){ sel.addEventListener("change",function(){ var d=deliveries.find(function(x){return x.id==sel.getAttribute("data-status-id")}); if(d){d.status=sel.value; saveData(); renderDeliveries(); toast("Estado actualizado: "+sel.value);} }); });
   document.querySelectorAll("[data-del-delivery]").forEach(function(b){ b.addEventListener("click",function(){ deliveries=deliveries.filter(function(x){return x.id!=b.getAttribute("data-del-delivery")}); saveData(); renderDeliveries(); toast("Entrega borrada"); }); });
@@ -317,8 +349,12 @@ $("invCsvBtn").addEventListener("click",function(){
 
 // Tabs
 document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click",function(){ document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active")}); t.classList.add("active"); document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("active")}); $("panel-"+t.getAttribute("data-tab")).classList.add("active"); }); });
-// Atajos que saltan a una pestaña (ej. la tarjeta de Stickers en Inicio, v1.6)
-document.querySelectorAll("[data-goto-tab]").forEach(function(b){ b.addEventListener("click",function(){ var tab=document.querySelector('.tab[data-tab="'+b.getAttribute("data-goto-tab")+'"]'); if(tab){ tab.click(); window.scrollTo({top:0,behavior:"smooth"}); } }); });
+// Atajos que saltan a una pestaña (v1.7: delegado en document, así también
+// funcionan los botones que se crean después, como "Sellar con garantía" en
+// cada entrega o los de Diagnóstico → Precios).
+document.addEventListener("click",function(ev){ var b=ev.target&&ev.target.closest?ev.target.closest("[data-goto-tab]"):null; if(!b) return; var tab=document.querySelector('.tab[data-tab="'+b.getAttribute("data-goto-tab")+'"]'); if(tab){ tab.click(); window.scrollTo({top:0,behavior:"smooth"}); } });
+// Acción rápida "Nueva entrada": abre Inicio, baja al formulario y enfoca Cliente.
+$("qaNewEntry").addEventListener("click",function(){ var t=document.querySelector('.tab[data-tab="inicio"]'); if(t) t.click(); var f=$("entradaForm"); if(f) f.scrollIntoView({behavior:"smooth",block:"start"}); var c=$("eClient"); if(c) setTimeout(function(){c.focus({preventScroll:true});},450); });
 // Filters
 $("search").addEventListener("input",renderPrices);
 document.querySelectorAll("#chips .chip").forEach(function(c){ c.addEventListener("click",function(){ document.querySelectorAll("#chips .chip").forEach(function(x){x.classList.remove("active")}); c.classList.add("active"); activeCat=c.getAttribute("data-cat"); renderPrices(); }); });
@@ -340,8 +376,8 @@ $("addDeliveryBtn").addEventListener("click",function(){
   (function(){ var t=new Date(); $("dDate").value=t.toISOString().slice(0,10); })();
   renderDeliveries(); toast("Entrega guardada — queda en este navegador");
 });
-// Init: default delivery date = today
-(function(){ var t=new Date(); var iso=t.toISOString().slice(0,10); $("dDate").value=iso; })();
+// Init: fecha prometida por defecto = hoy (entrada y entregas)
+(function(){ var t=new Date(); var iso=t.toISOString().slice(0,10); $("dDate").value=iso; $("eWhen").value=iso; })();
 renderPrices(); syncServiceSelect(); renderDeliveries(); renderInv();
 
 var TOOLS_REAL=[
@@ -853,12 +889,13 @@ $("eAddBtn").addEventListener("click",function(){
   deliveries.unshift({id:++nextId,client:client,phone:$("ePhone").value.trim(),device:device,service:$("eService").value,date:$("eWhen").value,total:$("eTotal").value,advance:$("eAdvance").value,notes:notes,status:"Recibido"});
   saveData();
   ["eClient","ePhone","eDevice","eFault","eSince","eTotal","eAdvance","eNotes"].forEach(function(id){$(id).value=""}); $("eService").value=""; $("eDamage").value="";
+  (function(){ $("eWhen").value=new Date().toISOString().slice(0,10); })();
   renderDeliveries(); toast("Guardado — ya está en Entregas");
   document.querySelector('.tab[data-tab="entregas"]').click();
 });
 /* Exportar / Importar JSON */
 $("exportBtn").addEventListener("click",function(){
-  var data={app:"WEX FIX",version:"1.1",exportedAt:new Date().toISOString(),
+  var data={app:"WEX FIX",version:"1.7",exportedAt:new Date().toISOString(),
     preciosEntregas:JSON.parse(localStorage.getItem("taller-precios-entregas-v1")||"null"),
     inventario:JSON.parse(localStorage.getItem("taller-inventario-srjtek-v1")||"null"),
     herramientas:JSON.parse(localStorage.getItem("wexfix-herramientas-v1")||"null"),
