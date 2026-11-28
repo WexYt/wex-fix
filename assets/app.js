@@ -526,7 +526,7 @@ var TOOLS_DEFAULT=[
 ];
 var TOOLS_USES={"destornillador": "Abrir el equipo y quitar/poner tornillos sin barrerlos.", "pinzas": "Agarrar tornillos, flex y conectores pequeños sin dañar la placa.", "ventosa": "Levantar la pantalla o la tapa trasera sin rayar ni quebrar el marco.", "calor": "Ablandar pegamento y soldar/desoldar componentes con aire caliente.", "cautin": "Soldar pines, puerto de carga y componentes pequeños de placa.", "multimetro": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "usb": "Medir la corriente de carga o usarlo para formateo y rescate de datos.", "plancha": "Calentar parejo para despegar la pantalla pegada sin forzarla.", "microscopio": "Ver pines, soldaduras y daños de placa que no se ven a simple vista.", "alcohol": "Limpiar placa, puerto de carga y contactos.", "pasta": "Cambiar la pasta térmica del procesador cuando se calienta.", "aire": "Sacar el polvo de ventiladores y disipadores.", "fuente": "Probar si la fuente entrega voltaje o si la falla es de placa.", "ssd": "Descartar si la falla es disco o memoria antes de cobrar la pieza.", "caja": "Guardar los tornillos en orden por equipo para no perderlos.", "guante": "Trabajar placas sin quemarlas con estática.", "linterna": "Iluminar puertos, placas e interiores oscuros.", "maletin": "Llevar las herramientas ordenadas a domicilio.", "llave": "Apretar/aflojar y hacer reparaciones generales del taller."};
 
-/* ===== WEX FIX v1.0: herramientas, entrada de cliente, respaldo ===== */
+/* ===== WEX FIX v1.1: herramientas, entrada de cliente, respaldo ===== */
 var TOOLS_KEY="wexfix-herramientas-v1";
 var tools=[]; var toolIconSel="destornillador"; var toolCat="all";
 try{ var _tr=localStorage.getItem(TOOLS_KEY); if(_tr){ var _tp=JSON.parse(_tr); if(Array.isArray(_tp)&&_tp.length) tools=_tp; } }catch(e){}
@@ -549,7 +549,7 @@ function suggestUse(name, icon){
 }
 function renderTools(){
   var q=($("toolsSearch").value||"").toLowerCase().trim();
-  var list=tools.filter(function(t){ if(toolCat!=="all"&&t.cat!==toolCat) return false; if(q&&(t.name+" "+t.use+" "+t.cat).toLowerCase().indexOf(q)===-1) return false; return true; });
+  var list=tools.filter(function(t){ if(toolCat!=="all"&&t.cat!==toolCat) return false; if(q&&(t.name+" "+t.use+" "+t.cat+" "+(t.specs||"")).toLowerCase().indexOf(q)===-1) return false; return true; });
   var tengo=tools.filter(function(t){return t.status==="Tengo"}).length;
   var falta=tools.filter(function(t){return t.status==="Falta"}).length;
   var porc=tools.filter(function(t){return t.status==="Por confirmar"}).length;
@@ -559,16 +559,19 @@ function renderTools(){
     var idx=tools.indexOf(t);
     return '<article class="tool-card"><div class="tool-top"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-'+esc(t.icon||"llave")+'"></use></svg></span><div style="flex:1;min-width:0"><strong>'+esc(t.name)+'</strong><small>'+esc(t.cat)+' · '+esc(toolIconName(t.icon||"llave"))+'</small></div><button class="del-btn" data-tool-del="'+idx+'" aria-label="Quitar '+esc(t.name)+'">×</button></div>'
     +'<p class="tool-use"><b>Se usa para:</b> '+esc(t.use)+'</p>'
+    +(t.specs?'<p class="tool-use"><b>Especificaciones:</b> '+esc(t.specs)+'</p>':'')
     +'<div class="tool-fields"><div><label>Estado</label><select data-tool-status="'+idx+'"><option'+(t.status==="Tengo"?" selected":"")+'>Tengo</option><option'+(t.status==="Falta"?" selected":"")+'>Falta</option><option'+(t.status==="Por confirmar"?" selected":"")+'>Por confirmar</option></select></div>'
     +'<div><label>Prioridad</label><select data-tool-prio="'+idx+'"><option'+(t.priority==="Alta"?" selected":"")+'>Alta</option><option'+(t.priority==="Media"?" selected":"")+'>Media</option><option'+(t.priority==="Baja"?" selected":"")+'>Baja</option></select></div>'
     +'<div class="full"><label>Precio aprox. $ (MXN)</label><input type="number" min="0" value="'+esc(t.price==null?"":t.price)+'" data-tool-price="'+idx+'" placeholder="Aprox., por verificar"></div>'
-    +'<div class="full"><label>Se usa para (editable)</label><input type="text" value="'+esc(t.use)+'" data-tool-use="'+idx+'"></div></div></article>';
+    +'<div class="full"><label>Se usa para (editable)</label><input type="text" value="'+esc(t.use)+'" data-tool-use="'+idx+'"></div>'
+    +'<div class="full"><label>Especificaciones (medida, tipo, marca)</label><input type="text" value="'+esc(t.specs||"")+'" data-tool-specs="'+idx+'" placeholder="Medida, tipo, marca si se sabe"></div></div></article>';
   }).join("");
   document.querySelectorAll("[data-tool-del]").forEach(function(b){ b.addEventListener("click",function(){ tools.splice(Number(b.getAttribute("data-tool-del")),1); saveTools(); renderTools(); toast("Herramienta quitada"); }); });
   document.querySelectorAll("[data-tool-status]").forEach(function(s){ s.addEventListener("change",function(){ tools[Number(s.getAttribute("data-tool-status"))].status=s.value; saveTools(); renderTools(); }); });
   document.querySelectorAll("[data-tool-prio]").forEach(function(s){ s.addEventListener("change",function(){ tools[Number(s.getAttribute("data-tool-prio"))].priority=s.value; saveTools(); renderTools(); }); });
   document.querySelectorAll("[data-tool-price]").forEach(function(inp){ inp.addEventListener("input",function(){ tools[Number(inp.getAttribute("data-tool-price"))].price=inp.value===""?"":Number(inp.value); saveTools(); }); });
   document.querySelectorAll("[data-tool-use]").forEach(function(inp){ inp.addEventListener("input",function(){ tools[Number(inp.getAttribute("data-tool-use"))].use=inp.value; saveTools(); }); });
+  document.querySelectorAll("[data-tool-specs]").forEach(function(inp){ inp.addEventListener("input",function(){ tools[Number(inp.getAttribute("data-tool-specs"))].specs=inp.value; saveTools(); }); });
 }
 $("toolsSearch").addEventListener("input",renderTools);
 document.querySelectorAll("#toolsChips .chip").forEach(function(c){ c.addEventListener("click",function(){ document.querySelectorAll("#toolsChips .chip").forEach(function(x){x.classList.remove("active")}); c.classList.add("active"); toolCat=c.getAttribute("data-tcat"); renderTools(); }); });
@@ -578,9 +581,26 @@ $("tName").addEventListener("input",function(){ var u=$("tUse"); if(!u.value.tri
 $("tAddBtn").addEventListener("click",function(){
   var name=$("tName").value.trim(); if(!name){ toast("Escribe el nombre de la herramienta"); return; }
   var use=$("tUse").value.trim()||suggestUse(name, toolIconSel);
-  tools.push({icon:toolIconSel,name:name,cat:$("tCat").value,use:use,status:$("tStatus").value,priority:$("tPriority").value,price:$("tPrice").value===""?"":Number($("tPrice").value)});
-  saveTools(); $("tName").value=""; $("tUse").value=""; $("tPrice").value=""; renderTools(); toast("Herramienta agregada con su dibujo digital");
+  tools.push({icon:toolIconSel,name:name,cat:$("tCat").value,use:use,specs:$("tSpecs").value.trim(),status:$("tStatus").value,priority:$("tPriority").value,price:$("tPrice").value===""?"":Number($("tPrice").value)});
+  saveTools(); $("tName").value=""; $("tUse").value=""; $("tPrice").value=""; $("tSpecs").value=""; if(pendingToolPhoto) discardToolPhoto(); renderTools(); toast("Herramienta agregada con su dibujo digital");
 });
+/* Añadir con cámara: la foto es solo referencia para identificar, nunca queda como imagen de la herramienta.
+   La app sola, sin internet, NO puede reconocer la foto: hay que mandarla en el chat Herramientas WEX FIX. */
+var pendingToolPhoto=null; /* data URL solo en memoria: nunca se sube a ningún lado ni se guarda en localStorage */
+$("tCameraBtn").addEventListener("click",function(){ $("tCameraInput").click(); });
+$("tCameraInput").addEventListener("change",function(){
+  var f=$("tCameraInput").files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    pendingToolPhoto=r.result;
+    $("tCameraImg").src=r.result;
+    $("tCameraPreview").hidden=false;
+    toast("Foto lista — mándala en el chat Herramientas WEX FIX");
+  };
+  r.readAsDataURL(f); $("tCameraInput").value="";
+});
+function discardToolPhoto(){ pendingToolPhoto=null; var im=$("tCameraImg"); if(im) im.removeAttribute("src"); var pv=$("tCameraPreview"); if(pv) pv.hidden=true; }
+$("tCameraDiscardBtn").addEventListener("click",function(){ discardToolPhoto(); toast("Foto descartada"); });
 /* Entrada de cliente (Inicio) */
 function syncEntradaService(){
   var sel=$("eService"); var cur=sel.value;
@@ -600,7 +620,7 @@ $("eAddBtn").addEventListener("click",function(){
 });
 /* Exportar / Importar JSON */
 $("exportBtn").addEventListener("click",function(){
-  var data={app:"WEX FIX",version:"1.0",exportedAt:new Date().toISOString(),
+  var data={app:"WEX FIX",version:"1.1",exportedAt:new Date().toISOString(),
     preciosEntregas:JSON.parse(localStorage.getItem("taller-precios-entregas-v1")||"null"),
     inventario:JSON.parse(localStorage.getItem("taller-inventario-srjtek-v1")||"null"),
     herramientas:JSON.parse(localStorage.getItem("wexfix-herramientas-v1")||"null"),
