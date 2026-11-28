@@ -1,5 +1,5 @@
-/* WEX FIX v1.7 · service worker: app disponible sin conexión */
-const V = 'wex-fix-v1.7';
+/* WEX FIX v1.8 · service worker: app disponible sin conexión */
+const V = 'wex-fix-v1.8';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'assets/app.css', 'assets/inventario.js', 'assets/diagnostico.js', 'assets/app.js', 'assets/branding/logo-circular.jpg', 'assets/branding/logo-horizontal.jpg', 'assets/branding/servicios-poster.jpg', 'assets/branding/qr-whatsapp.png', 'assets/branding/qr-app.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));

@@ -1,4 +1,4 @@
-# WEX FIX — app del taller (v1.7)
+# WEX FIX — app del taller (v1.8)
 
 Una sola app para todo el taller: entrada de cliente, diagnóstico paso a paso,
 precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y garantía, y guías.
@@ -178,6 +178,14 @@ precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y g
   ahora dice "🖨️ Imprimir etiqueta".
 - Sin cambios de contenido: 24 servicios, 318 pantallas, 43 herramientas
   (23 Tengo + 20 Por confirmar), logo nuevo v1.5, mismas claves.
+
+## v1.8 — precios que se ven, logo con círculo perfecto y garantía primero (28 nov 2026)
+- **Precios perdidos, causa encontrada:** dos causas. (1) El campo de precio era `type="number"`: los defaults con rango ("150–250", "200–300") y texto ("Sin costo", "+30", "+60") los **borra el navegador** al cargar, por eso se veían casillas vacías aunque el precio sí estaba en la lista. Ahora el campo es texto y los rangos/textos se ven. (2) Antes de v1.7 `STORAGE_KEY` no existía, así que lo que Wex editó en el teléfono nunca se guardó: eso no se puede recuperar, pero desde v1.7 persiste y el merge ahora rellena precios vacíos en todas las categorías (nunca pisa un precio ya editado). Placeholder "Según pieza" donde no hay precio fijo; ningún precio inventado (celulares según pieza/modelo).
+- **Logo rehecho (círculo perfecto):** el logo de IA no era un círculo perfecto y la punta del cautín se salía por abajo ("esfera rara con una agujita"). Redibujado como SVG exacto (`assets/branding/logo-wexfix.svg`, símbolo `#logo-wexfix` en index.html, mismo contenido en `favicon.svg`): anillo r=176 y círculo interior r=112, herramientas recortadas al círculo interior r=104, puntas a 62 px del centro. Medido en el icono 512: círculo 451×451 px, centrado. Iconos 192/512 y JPG de logo regenerados con PIL (`render-logo.py`); el logo anterior queda en `logo-circular-anterior.jpg` / `logo-horizontal-anterior.jpg`.
+- **Garantía primero y exacta:** el papel de garantía (ficha técnica) ahora es lo primero de la pestaña Stickers y garantía, tal como se imprime: campos (cliente, folio, equipo/modelo, falla, pieza instalada, fecha de entrega, fecha límite, válida hasta), qué cubre (software 15 días; pantallas/piezas defecto de fábrica), qué no cubre, si algo falla, IMPORTANTE (sticker roto o caja abierta anulan la garantía) y firmas. Botón propio "Imprimir papel de garantía"; la etiqueta tiene el suyo. La impresión ahora muestra solo la sección pedida (`printOnly('label'|'paper')`).
+- **Nada cortado en el celular:** números de Inventario ($213,183.65 y $309,116.37) con tamaño responsivo que cabe en tarjetas de 2 columnas; filas de Precios con el nombre a todo lo ancho en móvil (ya no se parten palabras a la mitad); el enlace wa.me de la etiqueta va en su propia línea y se parte sin salirse.
+- **Tipografía:** sin fuente monoespaciada en el texto de la app (la única "monospace" que queda es la pantallita del multímetro en su dibujo SVG, a propósito). La letra "pixel" de las capturas de Wex era la versión vieja en caché del teléfono (service worker anterior); el caché v1.8 fuerza la actualización al reabrir.
+- Sin cambios de contenido: 24 servicios (precios byte a byte idénticos a v1.7), 318 pantallas, 43 herramientas (23 Tengo + 20 Por confirmar), mismas claves de localStorage. No publicado en GitHub (pendiente).
 
 ## v1.7 — compañera diaria + diseño y marketing pulidos (28 nov 2026)
 - Visión de Wex: "más que una aplicación, es una herramienta súper útil, que
