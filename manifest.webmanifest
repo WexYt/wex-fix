@@ -1,13 +1,13 @@
 {
   "name": "WEX FIX",
   "short_name": "WEX FIX",
-  "description": "WEX FIX: entrada de cliente, diagnóstico, precios, inventario, entregas y herramientas. Con y sin internet.",
+  "description": "WEX FIX — Reparación electrónica avanzada · Jalpa de Méndez, Tabasco. Entrada de cliente, diagnóstico, precios, inventario, entregas y herramientas. Con y sin internet.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4f1ec",
-  "theme_color": "#c2410c",
+  "background_color": "#ffffff",
+  "theme_color": "#0b5ed7",
   "lang": "es",
   "icons": [
     {
