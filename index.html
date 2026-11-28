@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#c2410c">
+<meta name="description" content="WEX FIX: entrada de cliente, diagnóstico, precios, inventario, entregas y herramientas. Funciona con y sin internet.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>WEX FIX — Taller</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ic-destornillador" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Destornillador</title><path d="M4 20l2-2"/><path d="M6 18l8-8"/><path d="M14 10l3-3 3 3-3 3"/><path d="M17 7l1-1"/></symbol><symbol id="ic-pinzas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Pinzas</title><path d="M6 3l3 11M18 3l-3 11"/><path d="M9 14l3 7 3-7"/></symbol><symbol id="ic-cautin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Cautín</title><path d="M4 20l9-9"/><path d="M13 11l4-4 3 3-4 4"/><path d="M4 20l-1 1"/></symbol><symbol id="ic-calor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Estación de calor</title><path d="M3 9h11v7H3z"/><path d="M14 11h4l3 3v2h-7"/><path d="M7 16v4M11 16v4"/></symbol><symbol id="ic-multimetro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Multímetro</title><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 12l2-2M9 18h6"/></symbol><symbol id="ic-fuente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Fuente de poder</title><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M15 10h3M15 14h3"/></symbol><symbol id="ic-microscopio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Microscopio</title><path d="M5 21h14"/><path d="M10 21V11"/><path d="M10 11l6-6"/><circle cx="17" cy="5" r="2"/></symbol><symbol id="ic-plancha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Plancha separadora</title><rect x="3" y="14" width="18" height="5" rx="1"/><path d="M7 14V9h10v5"/></symbol><symbol id="ic-ventosa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Ventosa</title><path d="M12 3v7"/><path d="M4 15a8 8 0 0 1 16 0z"/><path d="M12 10v5"/></symbol><symbol id="ic-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Lupa</title><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></symbol><symbol id="ic-pasta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Pasta térmica</title><path d="M9 3h6l-1 14a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/><path d="M9 8h6"/></symbol><symbol id="ic-alcohol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Alcohol isopropílico</title><path d="M10 3h4v4l2 3v11H8V10l2-3z"/><path d="M8 14h8"/></symbol><symbol id="ic-caja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Organizador</title><rect x="3" y="8" width="18" height="12" rx="1"/><path d="M3 12h18M9 8V5h6v3"/></symbol><symbol id="ic-guante" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Antiestática</title><path d="M8 12V6a1.5 1.5 0 0 1 3 0v4"/><path d="M11 10V5a1.5 1.5 0 0 1 3 0v6"/><path d="M14 11l2-1a1.5 1.5 0 0 1 2 2v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6v-5"/></symbol><symbol id="ic-linterna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Linterna</title><path d="M9 2h6v4H9z"/><path d="M10 6l-3 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2L14 6"/></symbol><symbol id="ic-maletin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Maletín</title><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></symbol><symbol id="ic-usb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>USB / medidor</title><rect x="9" y="9" width="6" height="12" rx="1"/><path d="M10 9V3h4v6M11 12h2"/></symbol><symbol id="ic-ssd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>SSD / RAM</title><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h4M15 12h2"/></symbol><symbol id="ic-aire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Aire / soplador</title><circle cx="12" cy="12" r="3"/><path d="M12 9V4M12 20v-5M9 12H4M20 12h-5"/></symbol><symbol id="ic-llave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>Llave / general</title><path d="M15 4a4 4 0 0 1 4 5l-2 2-2-1-2 2 1 2-2 2a4 4 0 0 1-5-4l7-7z"/><path d="M4 20l3-3"/></symbol></defs></svg>
+<div class="wrap">
+<header class="top">
+<div><h1>WEX FIX<br><span>todo en uno</span></h1>
+<p>Entrada de cliente, diagnóstico, precios, inventario de pantallas, entregas y herramientas. Una sola app, en tu cel y en la compu, con y sin internet.</p></div>
+<span class="badge">WEX FIX · v1.0</span>
+</header>
+<div class="stats">
+<div class="stat"><b id="statServices">0</b><span>servicios en tu lista</span></div>
+<div class="stat"><b id="statPending">0</b><span>equipos por entregar</span></div>
+<div class="stat"><b id="statReady">0</b><span>listos para recoger</span></div>
+<div class="stat"><b id="statStock">0</b><span>piezas en stock · inventario</span></div>
+</div>
+<nav class="tabs" aria-label="Secciones">
+<button class="tab active" data-tab="inicio">🏠 Inicio</button>
+<button class="tab" data-tab="diagnostico">🔍 Diagnóstico</button>
+<button class="tab" data-tab="precios">💲 Precios</button>
+<button class="tab" data-tab="inventario">🗂️ Inventario · 318</button>
+<button class="tab" data-tab="entregas">📦 Entregas</button>
+<button class="tab" data-tab="herramientas">🧰 Herramientas</button>
+<button class="tab" data-tab="stickers">🏷️ Stickers y garantía</button>
+<button class="tab" data-tab="guias">📖 Guías</button>
+</nav>
+
+<section id="panel-inicio" class="panel active">
+<div class="hero-app"><h2>¿Qué equipo llegó <span>hoy?</span></h2><p>Regístralo aquí en menos de un minuto. La app te pregunta lo mismo que en el mostrador y ya queda en Entregas con anticipo, resto y fecha prometida.</p></div>
+<div class="card form">
+<h3>Entrada de cliente</h3><p>Foto del equipo (tú la tomas aparte) + estos datos. Se guarda solo, sin internet.</p>
+<div class="form-grid">
+<input id="eClient" placeholder="Cliente * — ej. Juan Pérez">
+<input id="ePhone" placeholder="WhatsApp (opcional)">
+<input id="eDevice" class="full" placeholder="Equipo * — ej. Samsung A14, HP Laptop 15&quot;">
+<input id="eFault" class="full" placeholder="¿Qué falla tiene? — ej. no carga, pantalla rota">
+<input id="eSince" placeholder="¿Desde cuándo? — ej. ayer, hace una semana">
+<select id="eDamage"><option value="">¿Se cayó o se mojó?</option><option>No, nada de eso</option><option>Se cayó / se golpeó</option><option>Se mojó / humedad</option><option>Se cayó y se mojó</option></select>
+<select id="eType"><option>Revisión</option><option>Reparación</option><option>Formateo</option><option>Cambio de pieza</option></select>
+<input id="eWhen" type="date" aria-label="Para cuándo lo necesita">
+<select id="eService"></select>
+<input id="eTotal" type="number" min="0" placeholder="Total $ (MXN)">
+<input id="eAdvance" type="number" min="0" placeholder="Anticipo $ (MXN)">
+<textarea id="eNotes" class="full" rows="2" placeholder="Notas: contraseña, accesorios que dejó, etc."></textarea>
+</div>
+<div class="actions"><button class="btn btn-teal" id="eAddBtn">Guardar y pasar a Entregas</button></div>
+</div>
+<div class="card form" style="margin-top:16px">
+<h3>Respaldo: pasar la app a otro dispositivo</h3>
+<p>Lo que guardas vive <b>solo en este dispositivo</b>: localStorage no se sincroniza solo entre tu cel y tu compu. Para llevarlo a otro equipo, exporta el respaldo, pásalo por WhatsApp o USB, y en el otro dispositivo usa Importar.</p>
+<div class="actions">
+<button class="btn btn-dark" id="exportBtn">Exportar respaldo (.json)</button>
+<button class="btn btn-ghost" id="importBtn">Importar respaldo…</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+</div>
+<p class="note">El respaldo incluye precios y entregas, stock y precios del inventario, herramientas y guías. No incluye fotos: las fotos del equipo se guardan aparte, en tu galería.</p>
+</div>
+<p class="migrate"><b>Tus datos de antes:</b> esta app usa las mismas claves que tu archivo anterior de precios y entregas (<span class="mono">taller-precios-entregas-v1</span> e <span class="mono">taller-inventario-srjtek-v1</span>). Si la abres en el mismo teléfono y navegador donde usabas ese archivo, tus precios, entregas y stock ya guardados deberían aparecer. Si abres la app en otro dispositivo o navegador, empieza vacía: usa Exportar en el equipo viejo e Importar en el nuevo. En archivo único (<span class="mono">file://</span>) la migración no está garantizada por el navegador.</p>
+</section>
+
+<section id="panel-diagnostico" class="panel">
+<div class="diag-box"><h3>🔍 Diagnóstico paso a paso</h3><p>Elige el equipo y el síntoma. Responde lo que ves en el equipo real, pregunta a pregunta, hasta la causa probable y qué hacer. No saltes pasos aunque parezca obvio.</p>
+<div class="seg" role="group" aria-label="Tipo de equipo">
+<button type="button" id="dev-phone" aria-pressed="true">📱 Celular</button>
+<button type="button" id="dev-pc" aria-pressed="false">💻 Computadora</button>
+</div>
+<div class="wz-status" id="wz-status">Elige un síntoma para comenzar</div>
+<div id="wz-body" aria-live="polite" style="margin-top:14px"></div></div>
+<div class="diag-box"><h3>El orden que nunca cambia</h3><p>El asistente de arriba aplica este mismo orden a cada falla.</p>
+<div class="phases">
+<div class="phase"><div class="pn">01</div><div class="pc"><h3>Escucha y registra</h3><p>Reproduce la falla frente al cliente y anótala: <b>cuándo empezó, si hubo golpe, líquido, una actualización o una reparación anterior</b>.</p></div></div>
+<div class="phase"><div class="pn">02</div><div class="pc"><h3>Inspección externa</h3><p>Antes de tocar un tornillo: carcasa y pantalla, puerto de carga con lupa y luz, tornillos faltantes, <b>indicadores de humedad</b> y olor a quemado. Toma fotos del estado en que llegó.</p></div></div>
+<div class="phase"><div class="pn">03</div><div class="pc"><h3>Pruebas sin abrir</h3><p>Cargador y cable que sepas que funcionan, reinicio forzado, modo seguro, otro monitor. <b>Todo lo que se pueda descartar sin abrir, se descarta sin abrir</b>.</p></div></div>
+<div class="phase"><div class="pn">04</div><div class="pc"><h3>Medición y descarte</h3><p>Ya abierto: multímetro, fuente de laboratorio, medidor USB. Sustituye <b>una pieza a la vez, de la más barata a la más cara</b>.</p></div></div>
+<div class="phase"><div class="pn">05</div><div class="pc"><h3>Confirma y documenta</h3><p>La reparación no termina cuando enciende: termina cuando <b>la falla original ya no se reproduce</b>. Anota causa, pieza y resultado.</p></div></div>
+</div></div>
+<div class="grid">
+<div class="card form"><h3>Ficha de recepción</h3><p>Registra esto de cada equipo antes de aceptarlo.</p>
+<p style="font-size:14px">• Cliente y contacto que sí conteste<br>• Marca, modelo e IMEI o serie<br>• Falla reproducida por ti en el mostrador<br>• Clave de desbloqueo, solo si hace falta y con permiso<br>• Estado físico con fotos: golpes, grietas, humedad<br>• Accesorios que deja: cargador, funda, SIM<br>• Aviso de datos: ¿tiene respaldo? Aclara el riesgo antes de formatear</p></div>
+<div class="card form"><h3>Reglas de oro</h3><p>Cuatro hábitos que separan un diagnóstico de una adivinanza.</p>
+<p style="font-size:14px"><b>1. Una variable a la vez.</b> Si cambias dos piezas juntas, nunca sabrás cuál era la falla.<br><b>2. De lo simple a lo complejo.</b> Cable, cargador y configuración antes que microsoldadura.<br><b>3. Confirma con pieza conocida buena.</b> Una pantalla o batería que sabes que funciona vale más que diez suposiciones.<br><b>4. Anota cada paso.</b> Qué probaste y qué pasó, para no repetir el trabajo.</p></div>
+</div>
+</section>
+
+<section id="panel-precios" class="panel">
+<div class="toolbar"><input type="search" id="search" placeholder="Buscar servicio… ej. pantalla, formateo, SSD" aria-label="Buscar servicio"></div>
+<div class="chips" id="chips" style="margin-bottom:14px">
+<button class="chip active" data-cat="all">Todos</button>
+<button class="chip" data-cat="Celulares">Celulares</button>
+<button class="chip" data-cat="Computadoras">Computadoras</button>
+<button class="chip" data-cat="Extras">Extras</button>
+</div>
+<article class="card flyer" id="wexfix">
+      <div class="flyer-head">
+        <h2>💻 WEX FIX — Precios <span>Computadoras 2026</span></h2>
+        <p>Servicio a domicilio · Reforma 2da y Jalpa</p>
+      </div>
+
+      <div class="flyer-sec">
+        <h3>🔥 1. Paquete Básico — PC lenta <em>La falla más común</em></h3>
+        <div class="flyer-item">
+          <div class="flyer-item-head"><strong>Optimización sin formateo (recomendado)</strong><span class="flyer-price">$150 MXN</span></div>
+          <ul>
+            <li>Limpieza de virus y publicidad</li>
+            <li>Acelerar inicio de Windows</li>
+            <li>Borrar archivos basura y liberar memoria</li>
+            <li>Ideal si tienes fotos y programas y no quieres perder nada</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flyer-sec">
+        <h3>💿 2. Paquete más pedido — Formateo Full <em>Cuando ya no da más</em></h3>
+        <div class="flyer-item">
+          <div class="flyer-item-head"><strong>Formateo completo + Windows 10/11</strong><span class="flyer-price">$200 MXN</span></div>
+          <ul>
+            <li>Instalación limpia de Windows</li>
+            <li>Office 2021 activado</li>
+            <li>Todos los drivers + antivirus + PDF + navegador</li>
+            <li>Tu compu queda como nueva, rapidísima</li>
+          </ul>
+          <p class="flyer-extra">+ Respaldo de fotos/documentos antes de formatear — <b>+$50 extra</b></p>
+        </div>
+      </div>
+
+      <div class="flyer-sec">
+        <h3>🛠️ 3. Servicios comunes — Fallas reales</h3>
+        <div class="flyer-falla">
+          <q>Mi compu se calienta y se apaga sola</q>
+          <div class="sol"><span>Mantenimiento + pasta térmica + limpieza de ventilador</span><span class="flyer-price">$275 MXN</span></div>
+        </div>
+        <div class="flyer-falla">
+          <q>Se queda en reparando / pantalla azul / no entra a Windows</q>
+          <div class="sol"><span>Reparación de arranque + rescate de información</span><span class="flyer-price">$150 – 250 MXN</span></div>
+        </div>
+        <div class="flyer-falla">
+          <q>No da WiFi / no suena / no da imagen por HDMI</q>
+          <div class="sol"><span>Instalación de drivers y configuración</span><span class="flyer-price">$170 MXN</span></div>
+        </div>
+        <div class="flyer-falla">
+          <q>Quiero que me instales un programa</q>
+          <div class="sol"><span>Office, AutoCAD, Photoshop, impresora, etc.</span><span class="flyer-price">$200 – 300 MXN <small>por programa</small></span></div>
+        </div>
+        <div class="flyer-falla">
+          <q>Mi laptop está muy lenta y su disco hace ruido</q>
+          <div class="sol"><span>Revisión + optimización + cotización de cambio a SSD (mano de obra cambio SSD $250 + costo SSD)</span><span class="flyer-price">$300 MXN</span></div>
+        </div>
+      </div>
+
+      <div class="flyer-sec" style="padding-bottom:0">
+        <h3>📦 Paquetes promo</h3>
+      </div>
+      <div class="promo-grid">
+        <div class="promo"><b>Paquete Estudiante</b><span class="p-price">$500</span><p>Formateo Full + Office + programas para tareas + antivirus</p><small>Para secundaria / prepa / universidad</small></div>
+        <div class="promo"><b>Paquete Negocio</b><span class="p-price">$650</span><p>Formateo + Office + facturación + impresora + respaldo</p><small>Para ciber / papelería / negocio</small></div>
+      </div>
+
+      <div class="flyer-sec" style="padding-top:0">
+        <h3>🚚 Costo de salida</h3>
+      </div>
+      <div class="salida">
+        <div class="salida-row"><span>📍 Reforma 2da, Santa María</span><b class="free">SIN COSTO</b></div>
+        <div class="salida-row"><span>📍 Domicilios allegados</span><b>+$30 MXN</b></div>
+        <div class="salida-row"><span>📍 Rancherías / Jalupa / Soyataco</span><b>+$60 MXN</b></div>
+      </div>
+      <p class="flyer-quote">“El Paquete Full en Reforma es $550, hasta Jalpa centro te sale en $650 ya con mi visita a domicilio.”</p>
+      <div class="flyer-foot"><span aria-hidden="true">✅</span><span><strong>Garantía de 15 días en software</strong></span></div>
+      <div class="actions" style="margin:0 18px 18px"><button class="btn btn-dark" id="copyWexBtn">Copiar volante WEX FIX para WhatsApp</button></div>
+    </article>
+<div class="grid" id="priceGrid"></div>
+<div class="card form" style="margin-top:16px">
+<h3>+ Agregar un servicio</h3><p>¿Haces algo que no está en la lista? Agrégalo con su precio y tiempo estimado.</p>
+<div class="form-grid">
+<input id="newName" placeholder="Nombre del servicio *">
+<select id="newCat"><option>Celulares</option><option>Computadoras</option><option>Extras</option></select>
+<input id="newPrice" type="number" min="0" placeholder="Precio en MXN — ej. 350">
+<input id="newTime" placeholder="Tiempo — ej. 1 a 2 horas">
+</div>
+<div class="actions"><button class="btn btn-primary" id="addServiceBtn">Agregar a la lista</button></div>
+</div>
+<div class="actions">
+<button class="btn btn-dark" id="copyPricesBtn">Copiar lista para WhatsApp</button>
+<button class="btn btn-ghost" id="downloadBtn">Descargar lista (.txt)</button>
+</div>
+<div class="saved-note"><span class="saved-dot"></span><span><b>Guardado automático activado.</b> Tus precios se guardan en este navegador y siguen aquí al cerrar y volver a abrir, sin conexión.</span></div>
+<p class="note"><b>Regla WEX FIX:</b> precio de venta de una pieza = costo del proveedor + 45% (× 1.45). Esa regla ya está aplicada en Inventario: cada pantalla trae su costo y su venta calculada.</p>
+<p class="note">Los precios de <b>Computadoras</b> ya vienen cargados con tu lista WEX FIX 2026 (puedes corregirlos en cada casilla <b>$</b> y se guardan solos). Los de celulares arrancan vacíos: escribe los tuyos. Al copiar, solo salen los servicios que ya tienen precio. Garantía: 15 días en software.</p>
+</section>
+
+<section id="panel-inventario" class="panel">
+<div class="inv-summary">
+<div class="sum-card"><b>318</b><span>productos SRJTEK · pantallas</span></div>
+<div class="sum-card"><b>$213,183.65</b><span>costo total en Mercado Libre</span></div>
+<div class="sum-card sum-main"><b>$309,116.37</b><span>venta total con tu +45%</span></div>
+<div class="sum-card"><b id="invStockValue">$0</b><span id="invStockLabel">valor de tu stock a precio de venta · 0 piezas</span></div>
+</div>
+<div class="toolbar">
+<input type="search" id="invSearch" placeholder="Buscar pieza… ej. iPhone 12, Samsung A16, Moto G60" aria-label="Buscar en el inventario">
+<select id="invStockFilter" style="width:auto;flex:0 1 190px" aria-label="Filtrar por stock">
+<option value="all">Todo el inventario</option><option value="with">Solo con stock</option><option value="without">Solo sin stock</option>
+</select>
+</div>
+<div class="chips" id="invChips" style="margin-bottom:14px">
+<button class="chip active" data-brand="all">Todas las marcas</button>
+<button class="chip" data-brand="Samsung">Samsung</button>
+<button class="chip" data-brand="Motorola">Motorola / Moto</button>
+<button class="chip" data-brand="iPhone">iPhone</button>
+<button class="chip" data-brand="Xiaomi">Xiaomi / Redmi / Poco</button>
+<button class="chip" data-brand="Honor">Honor</button>
+<button class="chip" data-brand="Oppo">Oppo</button>
+<button class="chip" data-brand="Otras">Otras</button>
+</div>
+<p class="inv-count" id="invCount"></p>
+<div class="inv-card" id="invList"></div>
+<div class="actions">
+<button class="btn btn-dark" id="invCopyBtn">Copiar piezas con stock (WhatsApp)</button>
+<button class="btn btn-ghost" id="invCsvBtn">Descargar inventario (.csv)</button>
+</div>
+<div class="saved-note"><span class="saved-dot"></span><span><b>Tu stock y tus ajustes de precio se guardan solos</b> en este navegador. La columna de venta ya trae el +45% calculado; si la corriges a mano, se respeta tu número.</span></div>
+<p class="note">Precios de costo leídos de la tienda <b>SRJTEK en Mercado Libre el 25 de noviembre de 2026</b>. Precio de venta = costo + 45%. Ojo: varias publicaciones se repiten para el mismo modelo, por eso son 318 publicaciones y no 318 piezas distintas. Solo 6 productos traen enlace verificado a Mercado Libre; en los demás busca el modelo desde la tienda.</p>
+</section>
+
+<section id="panel-entregas" class="panel">
+<div class="card form">
+<h3>Registrar una entrega</h3><p>Anota el equipo en cuanto lo recibas. Así sabes qué sigue, cuánto falta y cuándo lo prometiste.</p>
+<div class="form-grid">
+<input id="dClient" placeholder="Cliente * — ej. Juan Pérez">
+<input id="dPhone" placeholder="WhatsApp (opcional)">
+<input id="dDevice" class="full" placeholder="Equipo * — ej. Samsung A14, HP Laptop 15&quot;">
+<select id="dService"></select>
+<input id="dDate" type="date" aria-label="Fecha prometida de entrega">
+<input id="dTotal" type="number" min="0" placeholder="Total $ (MXN)">
+<input id="dAdvance" type="number" min="0" placeholder="Anticipo $ (MXN)">
+<textarea id="dNotes" class="full" rows="2" placeholder="Notas: falla, contraseña, accesorios que dejó, etc."></textarea>
+</div>
+<div class="actions"><button class="btn btn-teal" id="addDeliveryBtn">Guardar entrega</button></div>
+</div>
+<div id="deliverySummary"></div>
+<div id="deliveryAlerts" class="alerts" aria-live="polite"></div>
+<h2 class="section-title">Equipos en el taller</h2>
+<div class="chips" id="statusChips" style="margin-bottom:12px">
+<button class="chip active" data-status="all">Todos</button>
+<button class="chip" data-status="Recibido">Recibidos</button>
+<button class="chip" data-status="En reparación">En reparación</button>
+<button class="chip" data-status="Listo">Listos</button>
+<button class="chip" data-status="Entregado">Entregados</button>
+</div>
+<div class="list" id="deliveryList"></div>
+</section>
+
+<section id="panel-herramientas" class="panel">
+<div class="diag-box"><h3>🧰 Herramientas — dibujos digitales, sin fotos</h3><p>Cada herramienta lleva su dibujo digital + nombre + <b>para qué se usa</b>. La plantilla trae 20 herramientas típicas, todas en <b>Por confirmar</b>: tú marcas cuáles ya tienes y cuáles te faltan. Los precios son <b>aproximados, por verificar</b>, no cotizaciones. Para añadir una, elige su icono digital de la lista — si subes una foto, no se usa como foto: se muestra el icono digital elegido.</p>
+<p class="note" id="toolsSummary"></p></div>
+<div class="toolbar"><input type="search" id="toolsSearch" placeholder="Buscar herramienta… ej. multímetro, pasta" aria-label="Buscar herramienta"></div>
+<div class="chips" id="toolsChips" style="margin-bottom:14px">
+<button class="chip active" data-tcat="all">Todas</button>
+<button class="chip" data-tcat="Celulares">Celulares</button>
+<button class="chip" data-tcat="Computadoras">Computadoras</button>
+<button class="chip" data-tcat="General">General</button>
+</div>
+<div class="tools-grid" id="toolsList"></div>
+<div class="card form" style="margin-top:16px">
+<h3>+ Añadir herramienta</h3><p>Elige su icono digital. El campo “Se usa para” se sugiere solo según el icono y el nombre — revísalo y corrígelo, que es editable.</p>
+<div class="form-grid">
+<input id="tName" class="full" placeholder="Nombre * — ej. Estación de soldadura 858D">
+<div class="full"><label style="font-size:12px;color:var(--muted)">Icono digital *</label><div class="icon-pick" id="iconPick"><button type="button" class="icon-pick-btn sel" data-icon="destornillador" title="Destornillador" aria-label="Destornillador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-destornillador"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="pinzas" title="Pinzas" aria-label="Pinzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-pinzas"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="cautin" title="Cautín" aria-label="Cautín"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-cautin"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="calor" title="Estación de calor" aria-label="Estación de calor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-calor"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="multimetro" title="Multímetro" aria-label="Multímetro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-multimetro"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="fuente" title="Fuente de poder" aria-label="Fuente de poder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-fuente"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="microscopio" title="Microscopio" aria-label="Microscopio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-microscopio"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="plancha" title="Plancha separadora" aria-label="Plancha separadora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-plancha"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="ventosa" title="Ventosa" aria-label="Ventosa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-ventosa"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="lupa" title="Lupa" aria-label="Lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-lupa"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="pasta" title="Pasta térmica" aria-label="Pasta térmica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-pasta"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="alcohol" title="Alcohol isopropílico" aria-label="Alcohol isopropílico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-alcohol"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="caja" title="Organizador" aria-label="Organizador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-caja"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="guante" title="Antiestática" aria-label="Antiestática"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-guante"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="linterna" title="Linterna" aria-label="Linterna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-linterna"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="maletin" title="Maletín" aria-label="Maletín"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-maletin"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="usb" title="USB / medidor" aria-label="USB / medidor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-usb"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="ssd" title="SSD / RAM" aria-label="SSD / RAM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-ssd"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="aire" title="Aire / soplador" aria-label="Aire / soplador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-aire"></use></svg></button><button type="button" class="icon-pick-btn" data-icon="llave" title="Llave / general" aria-label="Llave / general"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-llave"></use></svg></button></div></div>
+<select id="tCat"><option>Celulares</option><option>Computadoras</option><option>General</option></select>
+<select id="tStatus"><option>Por confirmar</option><option>Tengo</option><option>Falta</option></select>
+<select id="tPriority"><option>Alta</option><option>Media</option><option>Baja</option></select>
+<input id="tPrice" type="number" min="0" placeholder="Precio aprox. $ (MXN)">
+<textarea id="tUse" class="full" rows="2" placeholder="Se usa para…"></textarea>
+</div>
+<div class="actions">
+<button class="btn btn-ghost" id="tSuggestBtn" type="button">Sugerir “para qué sirve”</button>
+<button class="btn btn-primary" id="tAddBtn">Agregar herramienta</button>
+</div>
+<p class="note">¿Quieres ponerle una foto real? No se guarda como foto en la app: la herramienta se muestra siempre con su dibujo digital, para que la lista se vea limpia y pese poco sin internet.</p>
+</div>
+<div class="saved-note"><span class="saved-dot"></span><span><b>Guardado automático.</b> Tus herramientas se guardan en este navegador y viajan con el respaldo Exportar / Importar de Inicio.</span></div>
+</section>
+
+
+<section id="panel-stickers" class="panel">
+<div class="diag-box"><h3>🏷️ Stickers y garantía</h3><p>Entregas el equipo reparado en la <b>misma caja de la pieza</b>, la vuelves a sellar con un sticker de WEX FIX y dejas el papel de garantía adentro. Sin comprar cajas nuevas. Pega el sticker cruzando la unión de la tapa (mitad en la tapa, mitad en el cuerpo): así cualquier apertura rompe el sello.</p>
+<div class="actions"><button class="btn btn-dark" type="button" onclick="window.print()">Imprimir esta sección</button></div></div>
+<h2 class="section-title">5 ideas de sticker para resellar la caja</h2>
+<div class="tools-grid">
+<div class="tool-card"><div class="tool-top"><span class="tool-icon">🏷️</span><div><strong>a) Sello de garantía</strong><small>7 × 4 cm</small></div></div><p class="tool-use">El clásico que grita "no lo abras". Si el cliente lo rompe, se nota de inmediato. <b>Uso:</b> cruzar la unión de la tapa para sellar las dos partes de la caja.</p><p class="tool-use"><b>Texto:</b> SELLO DE GARANTÍA — Si este sello está roto o la caja fue abierta, la garantía de mano de obra queda anulada.</p></div>
+<div class="tool-card"><div class="tool-top"><span class="tool-icon">✦</span><div><strong>b) Minimalista</strong><small>5 × 3 cm</small></div></div><p class="tool-use">Limpio y discreto, para que la entrega se vea fina sin tanto texto. <b>Uso:</b> sello rápido en cajas chicas o como segundo sticker de respaldo.</p><p class="tool-use"><b>Texto:</b> WEX FIX — Reparación profesional.</p></div>
+<div class="tool-card"><div class="tool-top"><span class="tool-icon">📱</span><div><strong>c) Con QR / contacto</strong><small>7 × 4 cm</small></div></div><p class="tool-use">Espacio para tu código QR de WhatsApp. <b>Uso:</b> en la tapa principal, donde el cliente lo vea al recibir su equipo.</p><p class="tool-use"><b>Texto:</b> WEX FIX — Escanea el código para contactarnos por WhatsApp. Jalpa de Méndez, Tabasco. Gracias por tu confianza.</p></div>
+<div class="tool-card"><div class="tool-top"><span class="tool-icon">✓</span><div><strong>d) "Revisado y probado"</strong><small>5 × 3 cm</small></div></div><p class="tool-use">Transmite que el equipo no se entregó a la carrera: pasó por prueba antes de sellar. <b>Uso:</b> junto al sello de garantía, como segundo sticker en la misma caja.</p><p class="tool-use"><b>Texto:</b> REVISADO Y PROBADO — WEX FIX · Equipo verificado antes de la entrega.</p></div>
+<div class="tool-card"><div class="tool-top"><span class="tool-icon">★</span><div><strong>e) Elegante negro / dorado</strong><small>7 × 4 cm</small></div></div><p class="tool-use">El de las entregas premium. Fondo negro, letras doradas, cero ruido visual. <b>Uso:</b> entregas especiales o clientes a los que quieres consentir.</p><p class="tool-use"><b>Texto:</b> WEX FIX — Reparación · Garantía · Confianza — Jalpa de Méndez, Tabasco.</p></div>
+</div>
+<h2 class="section-title">Papel de garantía (va dentro de la caja)</h2>
+<div class="card form">
+<h3>Garantía de servicio — WEX FIX</h3>
+<p>Campos para llenar a mano en cada entrega: cliente, folio, equipo/modelo, falla reportada, pieza instalada, fecha de entrega, garantía válida hasta. Firmas: cliente y WEX FIX.</p>
+<p style="font-size:14px"><b>Qué cubre:</b><br>• Software: <b>15 días de garantía</b> en trabajos de software (formateo, sistema, programas y configuración).<br>• Pantallas y piezas instaladas: <b>defecto de fábrica o falla de la pieza instalada</b>, con este papel y el sticker de la caja intacto.</p>
+<p style="font-size:14px"><b>Qué NO cubre:</b><br>• Caídas, golpes o presión sobre la pantalla.<br>• Equipo mojado o con daño por líquidos.<br>• Daño físico posterior a la entrega.<br>• Equipos abiertos o reparados por terceros.<br>• Fallas ajenas a la pieza instalada o al trabajo realizado.</p>
+<p style="font-size:14px"><b>Si algo falla:</b> trae el equipo con este papel y el sticker intacto, no lo abras ni lo lleves a otro taller antes: primero lo revisamos nosotros. Si entra en garantía, se repara o se gestiona el cambio sin costo de mano de obra.</p>
+<p class="note"><b>Importante:</b> el sticker roto o la caja abierta anulan la garantía de mano de obra. La garantía del proveedor de la pieza es aparte e independiente de la garantía de WEX FIX.</p>
+</div>
+<h2 class="section-title">Cláusulas de nuestro proveedor SRJTEK</h2>
+<div class="card form">
+<p>Lo que SRJTEK declara en sus publicaciones de Mercado Libre (verificado). <b>No es una sola cláusula para todo: varía por publicación.</b></p>
+<p style="font-size:14px">• En unas publicaciones ofrece <b>6 meses</b> contra defectos de fabricación.<br>• En otras, <b>12 meses</b>.<br>• En otras menciona <b>reemplazo de por vida por daños no humanos</b>.<br>• Declara <b>inspección del 100% de las piezas antes del envío</b> y <b>soporte en 24 horas</b>.<br>• <b>NO cubre</b> daños durante una instalación no profesional, ni daño humano o físico a la pieza.</p>
+<p class="note"><b>Antes de comprar cada pieza</b>, verifica la garantía exacta escrita en esa publicación y guárdala (foto o captura), porque esa es la que aplica. Aparte, Mercado Libre da su propia Compra Protegida / devolución.</p>
+</div>
+<h2 class="section-title">Mensaje para preguntarle a SRJTEK</h2>
+<div class="card form">
+<p id="srjtekMsg" style="font-size:14px;white-space:pre-wrap">Hola, buenas tardes. Somos WEX FIX, un taller de reparación de celulares en Jalpa de Méndez, Tabasco, y les compramos piezas por Mercado Libre.
+
+Les quería preguntar tres cosas:
+
+1. ¿Hay modelos que no trabajan o que no les llegan? A veces nos piden piezas para el [modelo] y queremos saber si lo manejan, o si les llega para el [fecha].
+
+2. Para esos modelos que ustedes no trabajan, ¿nos recomiendan a algún otro proveedor de confianza?
+
+3. Cuando entregamos el equipo ya reparado, lo devolvemos en la misma caja de la pieza. ¿Nos pueden incluir un sticker extra para volver a sellar la caja, o vendernos stickers sueltos para resellar?
+
+Muchas gracias, quedo al pendiente.</p>
+<div class="actions"><button class="btn btn-ghost" id="copySrjtekBtn" type="button">Copiar mensaje</button></div>
+<p class="note">Archivo original con los diseños a tamaño real de impresión: <span class="mono">wex-fix-stickers-y-garantia.html</span> — esa versión se imprime tal cual; esta pestaña es la versión rápida dentro de la app.</p>
+</div>
+</section>
+
+<section id="panel-guias" class="panel">
+<div class="diag-box"><h3>📖 Guías</h3><p>Aquí van quedando las guías del taller. La primera ya está dentro de la app: el <b>Diagnóstico paso a paso</b> (pestaña Diagnóstico). Con el tiempo vas agregando más: título + enlace + para qué equipo sirve. Todo se guarda en este navegador y viaja con el respaldo Exportar / Importar.</p></div>
+<div class="diag-box"><h3>Referencia recomendada: iFixit</h3><p>Para buscar el desarmado y la reparación de un modelo exacto, la referencia es <b>iFixit</b> (se abre en el navegador, necesita internet). Solo son enlaces: la app no copia su contenido.</p>
+<div class="actions">
+<a class="btn btn-dark" href="https://www.ifixit.com/" target="_blank" rel="noopener">iFixit — inicio</a>
+<a class="btn btn-ghost" href="https://www.ifixit.com/Device/Phone" target="_blank" rel="noopener">iFixit — Celulares</a>
+<a class="btn btn-ghost" href="https://www.ifixit.com/Device/Computer" target="_blank" rel="noopener">iFixit — Computadoras</a>
+<a class="btn btn-ghost" href="https://www.ifixit.com/Search?query=" target="_blank" rel="noopener">iFixit — Buscar modelo</a>
+</div>
+<p class="note">En iFixit busca el modelo exacto (ej. "iPhone 11" o "Moto G60") y abre su guía de reparación. Si la guía pide una herramienta que no tienes, anótala en Herramientas.</p></div>
+<div class="list" id="guidesList"></div>
+<div class="card form" style="margin-top:16px">
+<h3>+ Añadir una guía</h3><p>Puede ser un enlace externo (como iFixit) o una nota interna del taller.</p>
+<div class="form-grid">
+<input id="gTitle" class="full" placeholder="Título * — ej. Cambiar pantalla iPhone 11 (iFixit)">
+<input id="gLink" class="full" placeholder="Enlace — ej. https://www.ifixit.com/... (opcional si es nota interna)">
+<select id="gDevice"><option>Celulares</option><option>Computadoras</option><option>General</option></select>
+<input id="gNote" placeholder="¿Para qué sirve? — ej. desarmado paso a paso del modelo">
+</div>
+<div class="actions"><button class="btn btn-primary" id="gAddBtn">Agregar guía</button></div>
+</div>
+</section>
+
+<footer>Precios en pesos mexicanos (MXN). Todo se guarda automáticamente en este navegador (en este celular o computadora) y funciona sin conexión — si cambias de dispositivo, usa Exportar / Importar en Inicio. WEX FIX · Reforma 2da y Jalpa · Garantía 15 días en software.</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/inventario.js"></script>
+<script src="assets/diagnostico.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
