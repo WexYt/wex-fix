@@ -1,4 +1,4 @@
-WEX FIX v1.4 — app del taller.
+WEX FIX v1.5 — app del taller.
 Abre index.html con un servidor local (python3 -m http.server) o súbela a GitHub Pages.
 Sin internet funciona tras la primera visita (service worker).
 Respaldo en un solo archivo: ~/workspace/your_files/wex-fix-app/wex-fix.html

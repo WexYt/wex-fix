@@ -1,4 +1,4 @@
-# WEX FIX — app del taller (v1.4)
+# WEX FIX — app del taller (v1.5)
 
 Una sola app para todo el taller: entrada de cliente, diagnóstico paso a paso,
 precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y garantía, y guías.
@@ -135,3 +135,21 @@ precios, inventario SRJTEK (318 pantallas), entregas, herramientas, stickers y g
 - El merge por nombre agrega las 8 nuevas arriba de la lista guardada, sin
   duplicar y sin borrar cambios del usuario. El archivo único se regenera con
   build-single.py.
+
+## v1.5 — logo nuevo WEX FIX (28 nov 2026)
+- Logo nuevo aprobado por Wex: círculo negro/azul, desarmador negro y cautín
+  azul cruzados, "WEX FIX" grande y "Reparación electrónica avanzada" en azul.
+- Geometría del círculo cuidada: el logo fuente mide 1600×1600 y su círculo
+  mide 1004×1007 px centrado en (800, 652). El recorte del círculo es un
+  cuadrado de 1088×1088 centrado en ese punto (40 px de margen blanco parejo),
+  así el círculo queda centrado y redondo, sin achatar ni recortar. De ese
+  recorte salen logo-circular.jpg (1024×1024), logo-circular-256.jpg,
+  icon-192.png e icon-512.png — todos cuadrados, sin distorsión.
+- El logo completo (círculo + texto) va en Inicio y en la etiqueta para
+  imprimir, con ancho máximo de 420 px en Inicio para que el cuadrado no
+  ocupe toda la pantalla. El logo circular anterior queda guardado como
+  logo-circular-anterior.jpg y el horizontal anterior como
+  logo-horizontal-anterior.jpg. Favicon rediseñado con el mismo círculo
+  (anillo negro, arco azul arriba a la izquierda, herramientas cruzadas).
+- Sin cambios de contenido: 24 servicios, 318 pantallas, 43 herramientas
+  (23 Tengo + 20 Por confirmar), mismas claves de localStorage.
