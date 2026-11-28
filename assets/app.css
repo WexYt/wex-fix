@@ -277,3 +277,46 @@ footer a{color:#fff;text-decoration:underline}
   .label-sheet,.label-sheet *{visibility:visible}
   .label-sheet{position:absolute;left:0;top:0;width:100%;border:2px solid #111}
 }
+
+/* ===== WEX FIX v1.6: encabezado legible en modo claro Y oscuro + pestañas visibles ===== */
+/* Causa del bug (captura de Wex, cel en modo oscuro): .brand-header usaba
+   background:var(--ink), y en modo oscuro --ink es CLARO (#f0f4f8), así que
+   el encabezado se volvía una tarjeta clara con el texto fijo blanco encima:
+   blanco sobre blanco. Lo mismo pasaba en .hero-app y .flyer-head.
+   Regla: los fondos oscuros con texto claro usan colores FIJOS, nunca variables
+   que se invierten con el tema. */
+/* Encabezado: tarjeta siempre negra, texto siempre claro */
+.brand-header{background:#111111;color:#fff}
+.brand-header h1{color:#fff}
+.brand-header h1 span{color:#5b9dff}
+.brand-header .brand-tag{color:#fff}
+.brand-header .brand-meta{color:#c7d2de}
+.brand-header p{color:#c7d2de}
+.brand-side .badge{background:#0b5ed7;color:#fff}
+.brand-text{flex:1;min-width:200px}
+.brand-header{gap:14px}
+@media(max-width:640px){
+  .brand-header{flex-direction:row;align-items:center}
+  .brand-side{flex-direction:row;align-items:center;flex-wrap:wrap}
+}
+/* Hero de Inicio y cabecera del volante: también fondo fijo oscuro */
+.hero-app{background:#111111;color:#fff}
+.hero-app h2{color:#fff}
+.hero-app h2 span{color:#5b9dff}
+.hero-app p{color:#dbe4ee}
+.flyer-head{background:#111111;color:#fff}
+.flyer-head h2{color:#fff}
+.flyer-head h2 span{color:#5b9dff}
+.flyer-head p{color:#dbe4ee}
+/* Rojo oscuro sobre fondo oscuro no se lee en modo oscuro: aclararlo */
+@media (prefers-color-scheme: dark){
+  .urgent{color:#f87171}
+  .sum-card.is-overdue b,.alert-overdue strong{color:#f87171}
+}
+/* Pestañas: en el cel se veían solo las primeras y "Stickers y garantía"
+   (7ª de 8) quedaba fuera de pantalla, con scroll lateral que no se notaba.
+   Ahora en móvil se parten en 2 filas y se ven las 8 sin deslizar. */
+@media(max-width:760px){
+  .tabs{flex-wrap:wrap;overflow-x:visible}
+  .tab{flex:1 1 auto;text-align:center;padding:10px 12px}
+}

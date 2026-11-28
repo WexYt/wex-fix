@@ -317,6 +317,8 @@ $("invCsvBtn").addEventListener("click",function(){
 
 // Tabs
 document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click",function(){ document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active")}); t.classList.add("active"); document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("active")}); $("panel-"+t.getAttribute("data-tab")).classList.add("active"); }); });
+// Atajos que saltan a una pestaña (ej. la tarjeta de Stickers en Inicio, v1.6)
+document.querySelectorAll("[data-goto-tab]").forEach(function(b){ b.addEventListener("click",function(){ var tab=document.querySelector('.tab[data-tab="'+b.getAttribute("data-goto-tab")+'"]'); if(tab){ tab.click(); window.scrollTo({top:0,behavior:"smooth"}); } }); });
 // Filters
 $("search").addEventListener("input",renderPrices);
 document.querySelectorAll("#chips .chip").forEach(function(c){ c.addEventListener("click",function(){ document.querySelectorAll("#chips .chip").forEach(function(x){x.classList.remove("active")}); c.classList.add("active"); activeCat=c.getAttribute("data-cat"); renderPrices(); }); });
