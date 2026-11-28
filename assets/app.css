@@ -232,7 +232,7 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .wz-label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 
-/* ===== WEX FIX v1.1: marca negro / azul / blanco ===== */
+/* ===== WEX FIX v1.2: marca negro / azul / blanco ===== */
 .brand-header{background:var(--ink);color:#fff;border-radius:var(--radius);padding:16px 18px;border-bottom:4px solid var(--accent);align-items:center}
 .brand-header h1{color:#fff}
 .brand-header h1 span{color:#5b9dff}

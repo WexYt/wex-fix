@@ -342,7 +342,109 @@ $("addDeliveryBtn").addEventListener("click",function(){
 (function(){ var t=new Date(); var iso=t.toISOString().slice(0,10); $("dDate").value=iso; })();
 renderPrices(); syncServiceSelect(); renderDeliveries(); renderInv();
 
-var TOOLS_DEFAULT=[
+var TOOLS_REAL=[
+ {
+  "icon": "mm400",
+  "name": "Multímetro digital Klein Tools MM400",
+  "cat": "Celulares",
+  "use": "Medir voltaje, continuidad y resistencia; revisar baterías, centros de carga y placas, y buscar cortos.",
+  "specs": "Klein Tools MM400 · naranja/negro · V~, Hz, Ω, continuidad, diodo, capacitancia, °F, µA/mA, 10A · CAT III 600V MÁX · puntas roja/negra · entradas 10A / COM / VΩ",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ },
+ {
+  "icon": "truper-set",
+  "name": "Juego de desarmadores de precisión Truper",
+  "cat": "Celulares",
+  "use": "Abrir celulares y computadoras y quitar/poner tornillos de precisión sin barrerlos.",
+  "specs": "Truper · estuche naranja · mango negro/naranja · más de 30 puntas: Torx T4–T15, Torx seguridad TS7–TS15, Phillips PH000/PH00/PH0/PH1/PH2, planos 0.7–3.5 mm, hex 0.7–3.0 mm, PZ00/PZ0/PZ1, triángulo, Y y más",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ },
+ {
+  "icon": "truper-3",
+  "name": "Desarmadores de precisión Truper x3",
+  "cat": "Celulares",
+  "use": "Quitar/poner tornillos Phillips pequeños de celulares y laptops sin barrerlos.",
+  "specs": "Truper · Phillips #000, #00 y #1 · acero S2 · mango naranja/negro",
+  "status": "Tengo",
+  "priority": "Media",
+  "price": ""
+ },
+ {
+  "icon": "cajas-org",
+  "name": "Cajas organizadoras transparentes x2",
+  "cat": "General",
+  "use": "Guardar tornillos y piezas pequeñas por equipo para no perderlos ni confundirlos.",
+  "specs": "2 cajas transparentes con compartimentos · para tornillos y piezas pequeñas",
+  "status": "Tengo",
+  "priority": "Media",
+  "price": ""
+ },
+ {
+  "icon": "imantador",
+  "name": "Imantador / desimantador para desarmadores",
+  "cat": "General",
+  "use": "Se pasa la punta del desarmador por un lado para imantarla (que agarre los tornillitos y no se caigan) y por el otro para desimantarla (cuando no quieres que atraiga tornillos o que afecte componentes).",
+  "specs": "Bloque de plástico gris con hueco central y ranuras · un lado imanta la punta del desarmador, el otro la desimanta",
+  "status": "Tengo",
+  "priority": "Baja",
+  "price": ""
+ },
+ {
+  "icon": "usb-boot",
+  "name": "Memorias USB booteables x2 (Windows)",
+  "cat": "Computadoras",
+  "use": "Instalar Windows limpio desde la USB booteable, hacer respaldos y pasar programas y drivers.",
+  "specs": "2 memorias USB · una con carcasa negra, otra PCB verde desnuda con chip NAND · marcas en PCB: 2024415-001.A00, R19/R20 · capacidad no legible en la foto · USB booteable para Windows",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ },
+ {
+  "icon": "ssd-m2-wd",
+  "name": "SSD Western Digital M.2 512GB",
+  "cat": "Computadoras",
+  "use": "Cambiar o mejorar a SSD en laptops: más velocidad que un HDD al arrancar Windows y abrir programas.",
+  "specs": "Western Digital M.2 · 512GB · PCB azul · etiqueta: HDD 512GB 2022/04/21, Rev: F.00, SPS: L85364-001, Date: HD2245",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ },
+ {
+  "icon": "microsd-adata",
+  "name": "MicroSD ADATA 512GB",
+  "cat": "Celulares",
+  "use": "Ampliar almacenamiento y hacer respaldos, pasar archivos, en celulares, tablets y cámaras.",
+  "specs": "ADATA microSDXC 512GB · UHS-I · A1 · V10 · azul/naranja",
+  "status": "Tengo",
+  "priority": "Media",
+  "price": ""
+ },
+ {
+  "icon": "ssd-kingston",
+  "name": "SSD Kingston SA400S37/240G 240GB",
+  "cat": "Computadoras",
+  "use": "Cambiar a SSD en computadoras con disco lento: formateo + Windows más rápido.",
+  "specs": "Kingston SA400S37/240G · 240GB · SATA 2.5\" · DC +5.0V 1A · serie 50026B7784870C78 · 9907154-006.A00G",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ },
+ {
+  "icon": "disco-ext",
+  "name": "Disco duro externo / enclosure USB 3.0",
+  "cat": "Computadoras",
+  "use": "Respaldar fotos y documentos de clientes antes de formatear y pasar archivos grandes.",
+  "specs": "Disco duro externo / enclosure USB 3.0 negro con cable USB-A · marca no visible en la foto",
+  "status": "Tengo",
+  "priority": "Alta",
+  "price": ""
+ }
+];
+var TOOLS_TEMPLATE=[
  {
   "icon": "destornillador",
   "name": "Juego de desarmadores de precisión",
@@ -524,14 +626,18 @@ var TOOLS_DEFAULT=[
   "price": 400
  }
 ];
-var TOOLS_USES={"destornillador": "Abrir el equipo y quitar/poner tornillos sin barrerlos.", "pinzas": "Agarrar tornillos, flex y conectores pequeños sin dañar la placa.", "ventosa": "Levantar la pantalla o la tapa trasera sin rayar ni quebrar el marco.", "calor": "Ablandar pegamento y soldar/desoldar componentes con aire caliente.", "cautin": "Soldar pines, puerto de carga y componentes pequeños de placa.", "multimetro": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "usb": "Medir la corriente de carga o usarlo para formateo y rescate de datos.", "plancha": "Calentar parejo para despegar la pantalla pegada sin forzarla.", "microscopio": "Ver pines, soldaduras y daños de placa que no se ven a simple vista.", "alcohol": "Limpiar placa, puerto de carga y contactos.", "pasta": "Cambiar la pasta térmica del procesador cuando se calienta.", "aire": "Sacar el polvo de ventiladores y disipadores.", "fuente": "Probar si la fuente entrega voltaje o si la falla es de placa.", "ssd": "Descartar si la falla es disco o memoria antes de cobrar la pieza.", "caja": "Guardar los tornillos en orden por equipo para no perderlos.", "guante": "Trabajar placas sin quemarlas con estática.", "linterna": "Iluminar puertos, placas e interiores oscuros.", "maletin": "Llevar las herramientas ordenadas a domicilio.", "llave": "Apretar/aflojar y hacer reparaciones generales del taller."};
+var TOOLS_DEFAULT=TOOLS_REAL.concat(TOOLS_TEMPLATE);
+var TOOLS_USES={"destornillador": "Abrir el equipo y quitar/poner tornillos sin barrerlos.", "pinzas": "Agarrar tornillos, flex y conectores pequeños sin dañar la placa.", "ventosa": "Levantar la pantalla o la tapa trasera sin rayar ni quebrar el marco.", "calor": "Ablandar pegamento y soldar/desoldar componentes con aire caliente.", "cautin": "Soldar pines, puerto de carga y componentes pequeños de placa.", "multimetro": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "usb": "Medir la corriente de carga o usarlo para formateo y rescate de datos.", "plancha": "Calentar parejo para despegar la pantalla pegada sin forzarla.", "microscopio": "Ver pines, soldaduras y daños de placa que no se ven a simple vista.", "alcohol": "Limpiar placa, puerto de carga y contactos.", "pasta": "Cambiar la pasta térmica del procesador cuando se calienta.", "aire": "Sacar el polvo de ventiladores y disipadores.", "fuente": "Probar si la fuente entrega voltaje o si la falla es de placa.", "ssd": "Descartar si la falla es disco o memoria antes de cobrar la pieza.", "caja": "Guardar los tornillos en orden por equipo para no perderlos.", "guante": "Trabajar placas sin quemarlas con estática.", "linterna": "Iluminar puertos, placas e interiores oscuros.", "maletin": "Llevar las herramientas ordenadas a domicilio.", "llave": "Apretar/aflojar y hacer reparaciones generales del taller.", "mm400": "Medir voltaje, continuidad y cortos en batería, puerto y placa.", "truper-set": "Abrir celulares y computadoras con la punta exacta, sin barrer tornillos.", "truper-3": "Quitar/poner tornillos Phillips pequeños de celulares y laptops.", "cajas-org": "Guardar los tornillos en orden por equipo para no perderlos.", "imantador": "Imantar la punta del desarmador para que agarre los tornillitos, o desimantarla cuando no debe atraer.", "usb-boot": "Instalar Windows limpio, respaldar y pasar programas y drivers.", "ssd-m2-wd": "Cambiar o mejorar a SSD en laptops para más velocidad.", "microsd-adata": "Ampliar almacenamiento y pasar archivos en celulares y tablets.", "ssd-kingston": "Cambiar a SSD en computadoras con disco lento.", "disco-ext": "Respaldar fotos y documentos antes de formatear."};
 
-/* ===== WEX FIX v1.1: herramientas, entrada de cliente, respaldo ===== */
+/* ===== WEX FIX v1.2: herramientas, entrada de cliente, respaldo ===== */
 var TOOLS_KEY="wexfix-herramientas-v1";
 var tools=[]; var toolIconSel="destornillador"; var toolCat="all";
 try{ var _tr=localStorage.getItem(TOOLS_KEY); if(_tr){ var _tp=JSON.parse(_tr); if(Array.isArray(_tp)&&_tp.length) tools=_tp; } }catch(e){}
 if(!tools.length){ tools=TOOLS_DEFAULT.slice(); }
 function saveTools(){ try{ localStorage.setItem(TOOLS_KEY, JSON.stringify(tools)); }catch(e){} }
+/* v1.2: si el navegador ya tenía guardada la plantilla vieja (20), agrega arriba
+   las 5 herramientas reales de Wex que faltan, sin duplicar y sin borrar sus cambios. */
+(function mergeRealTools(){ var changed=false; for(var i=TOOLS_REAL.length-1;i>=0;i--){ var r=TOOLS_REAL[i]; var found=false; for(var j=0;j<tools.length;j++){ if(tools[j].name===r.name){ found=true; break; } } if(!found){ tools.unshift({icon:r.icon,name:r.name,cat:r.cat,use:r.use,specs:r.specs,status:r.status,priority:r.priority,price:r.price}); changed=true; } } if(changed) saveTools(); })();
 function toolIconName(k){ var el=document.querySelector('.icon-pick-btn[data-icon="'+k+'"]'); return el?el.getAttribute("title"):"Herramienta"; }
 function suggestUse(name, icon){
   var n=(name||"").toLowerCase();
