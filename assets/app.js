@@ -35,15 +35,16 @@ function loadData(){
   }catch(e){}
   services=defaultServices.slice(); deliveries=[]; nextId=100;
 }
-// WEX FIX 2026: agrega los servicios nuevos de computadoras a listas ya guardadas
+// WEX FIX 2026: agrega los servicios nuevos a listas ya guardadas
 // y rellena el precio solo en los que seguían vacíos (no pisa precios ya editados).
+// v1.8: el relleno ya no es solo Computadoras/Extras: si un servicio guardado
+// tiene el precio vacío y el default trae uno (fijo, rango o texto), se rellena.
 function mergeWexFix(){
   var legacy={"Formateo + Windows":"Formateo completo + Windows 10/11","Quitar virus y optimizar":"Optimización sin formateo","Limpieza + pasta térmica":"Mantenimiento + pasta térmica","Respaldo de información":"Respaldo de fotos/documentos (antes de formatear)","Instalación de programas / Office":"Instalar un programa","Cambio a SSD / más RAM":"Revisión + optimización + cotización SSD","Revisión a domicilio":"Salida a domicilio — Reforma 2da / Santa María"};
   var changed=false;
   // Renombra servicios de la lista anterior a su nombre WEX FIX
   services.forEach(function(s){ if(legacy[s.name]){ s.name=legacy[s.name]; changed=true; } });
   defaultServices.forEach(function(def){
-    if(def.cat!=="Computadoras"&&def.cat!=="Extras") return;
     var found=null;
     services.forEach(function(s){ if(s.name===def.name) found=s; });
     if(!found){ services.push({id:++nextId,cat:def.cat,name:def.name,time:def.time,price:def.price}); changed=true; }
@@ -55,6 +56,14 @@ loadData();
 function $(id){return document.getElementById(id)}
 function money(n){ if(n===""||n==null) return "—"; if(!isNaN(Number(n))) return "$"+Number(n).toLocaleString("es-MX"); return String(n); }
 function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){t.classList.remove("show")},2600); }
+/* v1.8: imprimir solo una cosa (etiqueta o papel de garantía). El CSS de
+   impresión muestra únicamente la sección pedida; al terminar se limpia. */
+function printOnly(kind){
+  document.body.classList.remove("print-label","print-paper");
+  document.body.classList.add("print-"+kind);
+  window.print();
+}
+window.addEventListener("afterprint",function(){ document.body.classList.remove("print-label","print-paper"); });
 function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
 
 function renderPrices(){
@@ -67,7 +76,11 @@ function renderPrices(){
     if(!items.length) return;
     html+='<article class="card cat"><div class="cat-head"><h3>'+(cat==="Celulares"?"📱 Celulares":cat==="Computadoras"?"💻 Computadoras":"🧰 Extras")+'</h3><span>'+items.length+' servicios</span></div>';
     items.forEach(function(s){
-      html+='<div class="row"><div class="row-info"><strong>'+esc(s.name)+'</strong><small>'+esc(s.time)+'</small></div><div class="price-wrap"><span>$</span><input type="number" min="0" placeholder="Precio" value="'+esc(s.price)+'" data-price-id="'+s.id+'" aria-label="Precio de '+esc(s.name)+'"></div><button class="del-btn" data-del-service="'+s.id+'" aria-label="Quitar '+esc(s.name)+'">×</button></div>';
+      /* v1.8: el precio es type="text" (no "number"): los defaults incluyen
+         rangos ("150–250") y textos ("Sin costo", "+30") que un input number
+         BORRA al cargar — por eso se veían casillas vacías aunque el precio
+         sí estaba en la lista. Placeholder "Según pieza" cuando no hay fijo. */
+      html+='<div class="row"><div class="row-info"><strong>'+esc(s.name)+'</strong><small>'+esc(s.time)+'</small></div><div class="price-wrap"><span>$</span><input type="text" inputmode="decimal" placeholder="'+(s.price===""||s.price==null?"Según pieza":"Precio")+'" value="'+esc(s.price)+'" data-price-id="'+s.id+'" aria-label="Precio de '+esc(s.name)+'"></div><button class="del-btn" data-del-service="'+s.id+'" aria-label="Quitar '+esc(s.name)+'">×</button></div>';
     });
     html+='</article>';
   });
@@ -895,7 +908,7 @@ $("eAddBtn").addEventListener("click",function(){
 });
 /* Exportar / Importar JSON */
 $("exportBtn").addEventListener("click",function(){
-  var data={app:"WEX FIX",version:"1.7",exportedAt:new Date().toISOString(),
+  var data={app:"WEX FIX",version:"1.8",exportedAt:new Date().toISOString(),
     preciosEntregas:JSON.parse(localStorage.getItem("taller-precios-entregas-v1")||"null"),
     inventario:JSON.parse(localStorage.getItem("taller-inventario-srjtek-v1")||"null"),
     herramientas:JSON.parse(localStorage.getItem("wexfix-herramientas-v1")||"null"),
